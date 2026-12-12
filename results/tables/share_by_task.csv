@@ -1,0 +1,12 @@
+task,medmcqa,medqa,medxpertqa,pubmedqa
+recall_mechanism,0.787,0.3425,0.3147,0.0
+diagnosis,0.036,0.2278,0.1135,0.0
+investigation,0.0285,0.143,0.2053,0.0
+management,0.067,0.1877,0.2482,0.0
+adverse_effects,0.02,0.0094,0.0114,0.0
+prognosis_risk,0.0145,0.0291,0.0265,0.0
+prevention,0.013,0.022,0.0286,0.0
+ethics_communication,0.0005,0.0031,0.0053,0.0
+evidence_appraisal,0.0065,0.0141,0.0114,1.0
+clinical_judgment,0.006,0.0173,0.0306,0.0
+unclassified,0.021,0.0039,0.0045,0.0

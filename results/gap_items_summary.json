@@ -1,0 +1,10 @@
+{
+  "n": 24,
+  "task_match": 0.875,
+  "system_match": 0.8333333333333334,
+  "population_match": 0.9583333333333334,
+  "restraint_key_detected": 0.875,
+  "key_is_longest_option": 0.041666666666666664,
+  "association_solver_acc": 0.2916666666666667,
+  "chance": 0.2
+}

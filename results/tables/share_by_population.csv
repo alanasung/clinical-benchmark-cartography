@@ -1,0 +1,6 @@
+population,medmcqa,medqa,medxpertqa,pubmedqa
+pediatric,0.0585,0.1516,0.149,0.064
+pregnant,0.021,0.0958,0.0857,0.034
+older_adult,0.004,0.1351,0.1249,0.015
+adult,0.0905,0.5742,0.5139,0.024
+no_patient,0.826,0.0432,0.1265,0.863

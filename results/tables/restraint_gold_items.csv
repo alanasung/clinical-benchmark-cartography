@@ -1,0 +1,209 @@
+id,benchmark,task,lead_in,answer
+medmcqa-78e4e592-fc6f-48a0-98f9-e69be5954971,medmcqa,management,"For a patient undergoing anticoagulant therapy, who requires unavoidable dental surgical treatment, the dental surgeon should:",Consult the physician of the patient for joint decision
+medmcqa-3672e82b-7ec2-40d4-886c-616bc38672dc,medmcqa,unclassified,T/t of choice is -,Observation
+medmcqa-23fee466-da90-455c-89ad-fef2b0613241,medmcqa,clinical_judgment,What should be management: (PGI Dec 2010),Stop the drug
+medmcqa-2fb40e44-9a7c-49b7-a21d-7e4fc8a55ef9,medmcqa,clinical_judgment,The management of choice would be:,Conservative management with IV fluids and antibiotics
+medqa-5,medqa,clinical_judgment,What should be the first step in management?,Reassurance and continuous monitoring
+medqa-29,medqa,clinical_judgment,Which of the following is the most appropriate next step in the management of this patient?,Reassurance
+medqa-138,medqa,clinical_judgment,His laboratory investigations are as follows: Urine-specific gravity (first-morning sample) 1.035 Urine red blood cells Absent Urine pus cells Absent Urine culture Negative Which of the following is the next step in the management of this patient?,Reassuring the parents and use of an enuresis alarm
+medqa-144,medqa,clinical_judgment,Which of the following is the most appropriate next best step in management?,Reassurance and follow-up
+medqa-260,medqa,clinical_judgment,"Laboratory studies show: Hemoglobin 12.5 mg/dL Leukocyte count 6000/mm3 Segmented neutrophils 55% Lymphocytes 39% Platelet count 260,000/mm3 Serum C-reactive protein 5 mg/L (N < 8 mg/L) Urine RBC 1-2 phf WBC None Which of the following is the most appropriate next step in management?",Reassurance
+medqa-348,medqa,clinical_judgment,Which of the following is the best next step in management?,Continue current therapy
+medqa-388,medqa,clinical_judgment,Which of the following is the best next step in management?,Reassurance and counseling on positioning
+medqa-669,medqa,clinical_judgment,What is the next best course of action?,Conservative management with IV fluid hydration and observation
+medqa-829,medqa,clinical_judgment,Which of the following is the next best step in management?,Moxifloxacin and admission to the medical floor
+medqa-874,medqa,clinical_judgment,Which of the following is the best next step in management?,Supportive care
+medqa-932,medqa,recall_mechanism,Which of the following studies would be indicated for further work-up of this patient's presenting condition?,No further work-up needed
+medqa-934,medqa,clinical_judgment,"Regarding this patient’s eligibility for hospice care, what is the most appropriate next step?",Determining patient’s life-expectancy without treatment
+medqa-972,medqa,clinical_judgment,Which of the following is the most appropriate initial step in management?,Reassurance
+medqa-1008,medqa,clinical_judgment,Urinalysis findings are offered below: Leukocyte esterase positive WBCs 50-100 cell/HPF Nitrites positive RBCs 2 cell/HPF Epithelial cells 2 cell/HPF Urine pH 5.7 Which of the following is the most appropriate next step?,No treatment is necessary
+medqa-1088,medqa,unclassified,"A thyroid profile s ordered to check for a possible cause of the fatigability and decreased mood: Thyroid stimulating hormone (TSH) 0.3 mU/L Total T4 160 nmol/L Free T4 13 pmol/L Corresponding to the obtained results, how should the patient be managed?",No specific management required
+medqa-1090,medqa,clinical_judgment,Which of the following is the most appropriate next step in management?,Reassure the mother
+medqa-1149,medqa,clinical_judgment,Which of the following is the most appropriate next step in management?,Reassurance and follow-up
+medqa-1150,medqa,clinical_judgment,Which of the following is the next best step in management?,No further intervention
+medqa-1172,medqa,clinical_judgment,Which of the following is the best next step in management?,Reassurance
+medqa-1270,medqa,recall_mechanism,Which of the following is the most appropriate recommendation for this patient?,Stop evening exercise
+medxpertqa-Text-9,medxpertqa,clinical_judgment,"Laboratory results show: | Hemoglobin | 13.1 g/dL | | --- | --- | | Mean corpuscular volume | 91 μm3 | | Leukocyte count | 5100/mm3 | | Platelet count | 131,000/mm3 | What is the most appropriate next step in management?",Reassure the patient and schedule a follow-up appointment
+medxpertqa-Text-25,medxpertqa,clinical_judgment,What is the most appropriate management approach for this patient’s pleural effusion?,Observation
+medxpertqa-Text-30,medxpertqa,clinical_judgment,What is the most appropriate initial management for this infant?,Referral to craniofacial specialists
+medxpertqa-Text-177,medxpertqa,clinical_judgment,What is the most appropriate next step in management?,No therapy is indicated at this time
+medxpertqa-Text-184,medxpertqa,clinical_judgment,What is the most appropriate next step in managing this patient?,Expectant management
+medxpertqa-Text-227,medxpertqa,clinical_judgment,"Repeat laboratory values are as follows: - Hemoglobin: 12 g/dL - Hematocrit: 36% - Leukocyte count: 8,500/mm³ with normal differential - Platelet count: 195,000/mm³ - Serum: Na+: 139 mEq/L, Cl-: 102 mEq/L, K+: 4.4 mEq/L, HCO3-: 24 mEq/L, BUN: 20 mg/dL, Glucose: 99 mg/dL, Creatinine: 1.0 mg/dL, Ca²⁺: 10.2 mg/dL, TSH: 6.0 mIU/L, AST: 12 U/L, ALT: 10 U/L What is the most appropriate next step in management?",Discontinue current medications only
+medxpertqa-Text-237,medxpertqa,clinical_judgment,What is the most appropriate next step in management?,Reassurance only
+medxpertqa-Text-294,medxpertqa,clinical_judgment,What is the most appropriate management approach for this patient?,Supportive counseling
+medxpertqa-Text-295,medxpertqa,clinical_judgment,What is the most appropriate management strategy for this patient?,Continue current therapy and monitor
+medxpertqa-Text-332,medxpertqa,clinical_judgment,What is the most appropriate management strategy for this patient?,Observe without initiating treatment
+medxpertqa-Text-352,medxpertqa,investigation,"Which laboratory test, if any, should be ordered to evaluate for heparin-induced thrombocytopenia (HIT)?",No further testing is needed
+medxpertqa-Text-411,medxpertqa,clinical_judgment,What is the most appropriate management for this condition at this time?,Observation
+medxpertqa-Text-414,medxpertqa,clinical_judgment,What is the most appropriate next step in management?,"Stop amitriptyline, and monitor the patient’s depressive symptoms"
+medxpertqa-Text-424,medxpertqa,clinical_judgment,What is the most appropriate next step in managing this patient?,Repeat cervical cytology alone in 12 months
+medxpertqa-Text-477,medxpertqa,clinical_judgment,What is the most appropriate next step in managing this patient?,"Observe, and repeat the radiograph in several hours"
+medxpertqa-Text-503,medxpertqa,clinical_judgment,What is the most appropriate next step in managing this patient’s recurrent pericardial effusion?,Referral for surgical subxiphoid pericardiotomy
+medxpertqa-Text-547,medxpertqa,clinical_judgment,What is the most appropriate next step in management?,Admit the patient to the hospital for monitoring and schedule cesarean delivery at 32 weeks' gestation
+medxpertqa-Text-568,medxpertqa,clinical_judgment,What is the most appropriate next step in this patient's management?,Discontinue ceftriaxone and azithromycin
+medxpertqa-Text-588,medxpertqa,clinical_judgment,What should be the next step in managing this patient?,Discontinue heparin and warfarin
+medxpertqa-Text-589,medxpertqa,clinical_judgment,Which of the following is the most appropriate next step in management?,Repeat ultrasonography in 6 months
+medxpertqa-Text-594,medxpertqa,clinical_judgment,Which of the following is the most appropriate next step in management?,Repeat endoscopy in 3-5 years
+medxpertqa-Text-601,medxpertqa,clinical_judgment,Which of the following management strategies is most appropriate for this patient?,Continue current medical care without dialysis
+medxpertqa-Text-656,medxpertqa,recall_mechanism,Which of the following best describes the changes in the patient’s intracellular fluid (ICF) volume and body osmolality as a result?,"No change in ICF volume, no change in body osmolality"
+medxpertqa-Text-663,medxpertqa,clinical_judgment,What is the most appropriate next step in managing this patient?,Refer the child to the emergency department for further evaluation with consultation from a metabolic specialist
+medxpertqa-Text-680,medxpertqa,prevention,Which of the following methods would be most effective in identifying this vaccination error?,"An active surveillance system with a standard survey administered daily to all clinic staff and families, soliciting any possible errors and adverse events"
+medxpertqa-Text-703,medxpertqa,investigation,"Given his laboratory results below, what is the most appropriate recommendation regarding enoxaparin use? | **Laboratory Test** | **Result** | | --- | --- | | Hemoglobin | 12.0 g/dL | | Platelet count | 110,000 /µL | | Prothrombin time (PT) | 15 seconds | | Activated thromboplastin time (aPTT) | 34 seconds | | Fibrinogen | 400 mg/dL | | D-dimer | 7.0 µg/mL | | Creatinine | 0.8 mg/dL |",No treatment is necessary given the lack of signs and symptoms of thrombosis.
+medxpertqa-Text-769,medxpertqa,clinical_judgment,What is the most appropriate management for this incidental adrenal mass?,Refer for a right adrenalectomy
+medxpertqa-Text-773,medxpertqa,clinical_judgment,Her current laboratory results are as follows: | | Patient value | Reference range | | --- | --- | --- | | Aspartate aminotransferase (U/liter) | 74 | 0–35 | | Alanine aminotransferase (U/liter) | 83 | 0–35 | | Alkaline phosphatase (U/liter) | 88 | 30–120 | | Total bilirubin (mg/dL) | 0.9 | 0.3–1.0 | | LDL cholesterol (mg/dL) | 110 | < 130 | What is the most appropriate management approach for this patient?,Continue with current medications
+medxpertqa-Text-774,medxpertqa,management,What would be the appropriate adjuvant therapy for a patient with a 5 x 8 cm type A thymoma resected with negative margins without capsular invasion?,Observation
+medxpertqa-Text-814,medxpertqa,clinical_judgment,What is the most appropriate next step in management?,Reassurance
+medxpertqa-Text-833,medxpertqa,clinical_judgment,What is the most appropriate next step in managing this pulmonary nodule?,Reassurance
+medxpertqa-Text-857,medxpertqa,clinical_judgment,What is the most appropriate next step in management?,No additional therapy
+medxpertqa-Text-869,medxpertqa,clinical_judgment,What is the most appropriate next step in her management?,Discontinue the rivaroxaban without further testing
+medxpertqa-Text-887,medxpertqa,recall_mechanism,What should be the next immediate step in managing her elevated blood pressure?,Refer to the emergency department
+medxpertqa-Text-904,medxpertqa,prevention,What is the most appropriate breast cancer screening approach for this patient?,No intervention indicated at this time
+medxpertqa-Text-916,medxpertqa,recall_mechanism,"Following the polyp's resection, what is the appropriate surveillance schedule?",Repeat colonoscopy in 3 years
+medxpertqa-Text-930,medxpertqa,clinical_judgment,What is the most appropriate next step in management?,Refer the child for early intervention services
+medxpertqa-Text-951,medxpertqa,clinical_judgment,His fasting lipid panel shows: | Total cholesterol | 158 mg/dL | | --- | --- | | LDL | 90 mg/dL | | HDL | 46 mg/dL | | Triglycerides | 110 mg/dL | What is the most appropriate next step in management?,Refer for carotid duplex ultrasound
+medxpertqa-Text-960,medxpertqa,clinical_judgment,What is the most appropriate next step in managing this patient’s thyroid function abnormalities?,Repeat thyroid function tests in 4 weeks
+medxpertqa-Text-995,medxpertqa,recall_mechanism,Which of the following tests is required to confirm the most likely source of infection in this patient?,No further testing is needed
+medxpertqa-Text-996,medxpertqa,clinical_judgment,What is the most appropriate next step in managing this patient?,Reassure the patient that no immediate treatment is indicated; consider another MRI in 1 to 2 years
+medxpertqa-Text-1000,medxpertqa,recall_mechanism,"Using the dual-isotope protocol, which of the following modifications would improve one’s ability to identify resting ischemia of viable, jeopardized myocardium?",Wait longer between the resting Tl-201 injection and resting image acquisition
+medxpertqa-Text-1017,medxpertqa,clinical_judgment,What is the most appropriate next step in management?,Reassurance
+medxpertqa-Text-1024,medxpertqa,clinical_judgment,"Along with starting an antihypertensive medication, which of the following next steps is most appropriate for this patient?",No additional testing
+medxpertqa-Text-1084,medxpertqa,clinical_judgment,What is the most appropriate management approach for this patient's condition?,Watchful waiting
+medxpertqa-Text-1185,medxpertqa,clinical_judgment,"Following tick removal, what is the most appropriate management step?",Supportive care
+medxpertqa-Text-1186,medxpertqa,clinical_judgment,What is the most appropriate next step in management?,Observation
+medxpertqa-Text-1251,medxpertqa,clinical_judgment,"Laboratory results show: Hemoglobin: 12.6 g/dL Hematocrit: 37% Leukocyte count: 5,100/mm^3 Platelet count: 65,000/mm^3 What is the most appropriate management strategy?",Observation
+medxpertqa-Text-1272,medxpertqa,management,"What is the most appropriate initial treatment approach for this patient, in conjunction with antiretroviral therapy?",Observation
+medxpertqa-Text-1289,medxpertqa,clinical_judgment,What is the most appropriate next step in management?,Stopping immediately or monitoring the taper off of the drug.
+medxpertqa-Text-1295,medxpertqa,clinical_judgment,What is the most appropriate next step in management?,Initiate broad-spectrum IV empiric antibiotics and admit to the intensive care unit for observation
+medxpertqa-Text-1314,medxpertqa,clinical_judgment,What is the most appropriate next step in management?,Repeat the ultrasound in one week
+medxpertqa-Text-1366,medxpertqa,clinical_judgment,Which of the following is the most appropriate next step in this patient’s care?,Hospitalization and treatment with intravenous azithromycin and intravenous ceftriaxone
+medxpertqa-Text-1424,medxpertqa,management,What is the most appropriate treatment for this patient?,Observation
+medxpertqa-Text-1494,medxpertqa,clinical_judgment,What is the most appropriate next step in managing this patient’s acid-base disturbance?,Observation
+medxpertqa-Text-1509,medxpertqa,clinical_judgment,Which of the following is the most appropriate next step in management?,No further action is indicated
+medxpertqa-Text-1534,medxpertqa,clinical_judgment,What is the most appropriate next step in managing this patient?,Follow-up ultrasound to ensure cyst has not recurred
+medxpertqa-Text-1621,medxpertqa,clinical_judgment,Which one of the following management approaches is most appropriate for this patient?,Discontinue apixaban
+medxpertqa-Text-1706,medxpertqa,clinical_judgment,What should be the next step in management?,Reassure the patient
+medxpertqa-Text-1755,medxpertqa,clinical_judgment,What is the most appropriate next step in management?,Refer for thyroidectomy
+medxpertqa-Text-1884,medxpertqa,clinical_judgment,"After applying a compression dressing and advising joint protection, what is the most appropriate next step in management?",Observation only
+medxpertqa-Text-1888,medxpertqa,clinical_judgment,"Beyond stopping hydrochlorothiazide, what is the most appropriate initial management step?",Observe
+medxpertqa-Text-1896,medxpertqa,management,What is the most appropriate treatment for a 17-year-old boy who sustained a gunshot wound to his forearm from a handgun with a muzzle-velocity of 1000 feet/second if he is neurovascularly intact and radiographs reveal no fracture?,Irrigation and local wound care in the emergency department
+medxpertqa-Text-1937,medxpertqa,clinical_judgment,What is the most appropriate next step in management?,No further management is indicated
+medxpertqa-Text-1948,medxpertqa,clinical_judgment,What is the most appropriate next step in management?,Observe the patient in the emergency department
+medxpertqa-Text-2099,medxpertqa,clinical_judgment,"After intubation and aggressive fluid resuscitation, what is the most appropriate next step in management?",Immediate transfer to the operating room
+medxpertqa-Text-2128,medxpertqa,clinical_judgment,What is the most appropriate management approach for this patient?,Refer for surgical evaluation and excision of the lesion
+medxpertqa-Text-2151,medxpertqa,clinical_judgment,Which of the following is the most appropriate next step in management?,Expectant management
+medxpertqa-Text-2161,medxpertqa,clinical_judgment,What is the most appropriate next step in managing this patient’s condition?,Refer for surgical excision
+medxpertqa-Text-2317,medxpertqa,recall_mechanism,Which of the following is the most appropriate approach for managing this patient’s ear condition?,Observation alone
+medxpertqa-Text-2325,medxpertqa,management,What is the most appropriate initial treatment for these findings?,Admission for digoxin therapy
+medxpertqa-Text-2401,medxpertqa,recall_mechanism,What is the most appropriate dietary recommendation for this patient?,No changes needed
+medxpertqa-Text-2422,medxpertqa,clinical_judgment,What is the most appropriate next step in management?,Supportive care only
+medxpertqa-Text-2441,medxpertqa,clinical_judgment,"Concurrent complete blood count results are as follows: - Leukocyte count: 4500/mm3 - Segmented neutrophils: 62% - Eosinophils: 3% - Lymphocytes: 25% - Monocytes: 7% - Platelet count: 160,000/mm3 What is the most appropriate next step in management?","No treatment, change the catheter in accordance with hospital policy"
+pubmedqa-26037986,pubmedqa,evidence_appraisal,30-Day and 1-year mortality in emergency general surgery laparotomies: an area of concern and need for improvement?,maybe
+pubmedqa-17940352,pubmedqa,evidence_appraisal,Does HER2 immunoreactivity provide prognostic information in locally advanced urothelial carcinoma patients receiving adjuvant M-VEC chemotherapy?,maybe
+pubmedqa-24183388,pubmedqa,evidence_appraisal,Is the Hawkins sign able to predict necrosis in fractures of the neck of the astragalus?,maybe
+pubmedqa-14599616,pubmedqa,evidence_appraisal,Can a practicing surgeon detect early lymphedema reliably?,maybe
+pubmedqa-20082356,pubmedqa,evidence_appraisal,Should direct mesocolon invasion be included in T4 for the staging of gastric cancer?,maybe
+pubmedqa-26606599,pubmedqa,evidence_appraisal,Do Surrogates of Injury Severity Influence the Occurrence of Heterotopic Ossification in Fractures of the Acetabulum?,maybe
+pubmedqa-25277731,pubmedqa,evidence_appraisal,Sternal fracture in growing children : A rare and often overlooked fracture?,maybe
+pubmedqa-17179167,pubmedqa,evidence_appraisal,Is the virus a risk factor?,maybe
+pubmedqa-18235194,pubmedqa,evidence_appraisal,Is a specialised training of phonological awareness indicated in every preschool child?,maybe
+pubmedqa-17489316,pubmedqa,evidence_appraisal,Is tumour expression of VEGF associated with venous invasion and survival in pT3 renal cell carcinoma?,maybe
+pubmedqa-20337202,pubmedqa,evidence_appraisal,Continuation of pregnancy after antenatal corticosteroid administration: opportunity for rescue?,maybe
+pubmedqa-26708803,pubmedqa,evidence_appraisal,Treatment of contralateral hydrocele in neonatal testicular torsion: Is less more?,maybe
+pubmedqa-22427593,pubmedqa,evidence_appraisal,"Are normally sighted, visually impaired, and blind pedestrians accurate and reliable at making street crossing decisions?",maybe
+pubmedqa-11570976,pubmedqa,evidence_appraisal,Is it Crohn's disease?,maybe
+pubmedqa-27044366,pubmedqa,evidence_appraisal,Detailed analysis of sputum and systemic inflammation in asthma phenotypes: are paucigranulocytic asthmatics really non-inflammatory?,maybe
+pubmedqa-17562682,pubmedqa,evidence_appraisal,Is Panton-Valentine leucocidin associated with the pathogenesis of Staphylococcus aureus bacteraemia in the UK?,maybe
+pubmedqa-26686513,pubmedqa,evidence_appraisal,Cycloplegic autorefraction in young adults: is it mandatory?,maybe
+pubmedqa-24160268,pubmedqa,evidence_appraisal,"""Would a man smell a rose then throw it away?",maybe
+pubmedqa-19694846,pubmedqa,evidence_appraisal,Does self-efficacy mediate the relationship between transformational leadership behaviours and healthcare workers' sleep quality?,maybe
+pubmedqa-27184293,pubmedqa,evidence_appraisal,Does microbial contamination influence the success of the hematopoietic cell transplantation outcomes?,maybe
+pubmedqa-25480629,pubmedqa,evidence_appraisal,Residual fundus or neofundus after laparoscopic sleeve gastrectomy: is fundectomy safe and effective as revision surgery?,maybe
+pubmedqa-16968876,pubmedqa,evidence_appraisal,Is a patient's self-reported health-related quality of life a prognostic factor for survival in non-small-cell lung cancer patients?,maybe
+pubmedqa-17621202,pubmedqa,evidence_appraisal,Does shaving the incision site increase the infection rate after spinal surgery?,maybe
+pubmedqa-25987398,pubmedqa,evidence_appraisal,The influence of atmospheric pressure on aortic aneurysm rupture--is the diameter of the aneurysm important?,maybe
+pubmedqa-16816043,pubmedqa,evidence_appraisal,Do French lay people and health professionals find it acceptable to breach confidentiality to protect a patient's wife from a sexually transmitted disease?,maybe
+pubmedqa-12920330,pubmedqa,evidence_appraisal,Do somatic complaints predict subsequent symptoms of depression?,maybe
+pubmedqa-22706226,pubmedqa,evidence_appraisal,Could different follow-up modalities play a role in the diagnosis of asymptomatic endometrial cancer relapses?,maybe
+pubmedqa-10223070,pubmedqa,evidence_appraisal,Is perforation of the appendix a risk factor for tubal infertility and ectopic pregnancy?,maybe
+pubmedqa-11411430,pubmedqa,evidence_appraisal,Antral follicle assessment as a tool for predicting outcome in IVF--is it a better predictor than age and FSH?,maybe
+pubmedqa-18243752,pubmedqa,evidence_appraisal,Should chest wall irradiation be included after mastectomy and negative node breast cancer?,maybe
+pubmedqa-17279467,pubmedqa,evidence_appraisal,Can bisphosphonate treatment be stopped in a growing child with skeletal fragility?,maybe
+pubmedqa-1571683,pubmedqa,evidence_appraisal,Storage of vaccines in the community: weak link in the cold chain?,maybe
+pubmedqa-26505821,pubmedqa,evidence_appraisal,Are Biochemical Markers of Bone Turnover Representative of Bone Histomorphometry in 370 Postmenopausal Women?,maybe
+pubmedqa-22211919,pubmedqa,evidence_appraisal,"Actinobaculum schaalii, a cause of urinary tract infections in children?",maybe
+pubmedqa-18714572,pubmedqa,evidence_appraisal,Does vaginal intraepithelial neoplasia have the same evolution as cervical intraepithelial neoplasia?,maybe
+pubmedqa-20871246,pubmedqa,evidence_appraisal,"Young-Burgess classification of pelvic ring fractures: does it predict mortality, transfusion requirements, and non-orthopaedic injuries?",maybe
+pubmedqa-12805495,pubmedqa,evidence_appraisal,Can patients be anticoagulated after intracerebral hemorrhage?,maybe
+pubmedqa-11458136,pubmedqa,evidence_appraisal,Does managed care enable more low income persons to identify a usual source of care?,maybe
+pubmedqa-25007420,pubmedqa,evidence_appraisal,Are there mental health differences between francophone and non-francophone populations in manitoba?,maybe
+pubmedqa-24946973,pubmedqa,evidence_appraisal,Is oncoplastic surgery a contraindication for accelerated partial breast radiation using the interstitial multicatheter brachytherapy method?,maybe
+pubmedqa-11867487,pubmedqa,evidence_appraisal,Does rugby headgear prevent concussion?,maybe
+pubmedqa-21756515,pubmedqa,evidence_appraisal,Does solid culture for tuberculosis influence clinical decision making in India?,maybe
+pubmedqa-18568290,pubmedqa,evidence_appraisal,Is there a role for endothelin-1 in the hemodynamic changes during hemodialysis?,maybe
+pubmedqa-10605400,pubmedqa,evidence_appraisal,Is the international normalised ratio (INR) reliable?,maybe
+pubmedqa-24434052,pubmedqa,evidence_appraisal,Are we seeing the effects of public awareness campaigns?,maybe
+pubmedqa-12407608,pubmedqa,evidence_appraisal,Does ultrasound imaging before puncture facilitate internal jugular vein cannulation?,maybe
+pubmedqa-17076091,pubmedqa,evidence_appraisal,Does obstructive sleep apnea affect aerobic fitness?,maybe
+pubmedqa-22867778,pubmedqa,evidence_appraisal,Does responsibility affect the public's valuation of health care interventions?,maybe
+pubmedqa-18403944,pubmedqa,evidence_appraisal,Gluten tolerance in adult patients with celiac disease 20 years after diagnosis?,maybe
+pubmedqa-26778755,pubmedqa,evidence_appraisal,Vaginal dose assessment in image-guided brachytherapy for cervical cancer: Can we really rely on dose-point evaluation?,maybe
+pubmedqa-27615402,pubmedqa,evidence_appraisal,Does the familial transmission of drinking patterns persist into young adulthood?,maybe
+pubmedqa-11296674,pubmedqa,evidence_appraisal,Prostatic syndrome and pleural effusion: are they different diseases?,maybe
+pubmedqa-14992556,pubmedqa,evidence_appraisal,Artefacts in 24-h pharyngeal and oesophageal pH monitoring: is simplification of pH data analysis feasible?,maybe
+pubmedqa-24336869,pubmedqa,evidence_appraisal,Can routinely collected ambulance data about assaults contribute to reduction in community violence?,maybe
+pubmedqa-19542542,pubmedqa,evidence_appraisal,Is there a uniform basal endometrial gene expression profile during the implantation window in women who became pregnant in a subsequent ICSI cycle?,maybe
+pubmedqa-25394614,pubmedqa,evidence_appraisal,Does timing of initial surfactant treatment make a difference in rates of chronic lung disease or mortality in premature infants?,maybe
+pubmedqa-26134053,pubmedqa,evidence_appraisal,Outcome Feedback within Emergency Medicine Training Programs: An Opportunity to Apply the Theory of Deliberate Practice?,maybe
+pubmedqa-19468282,pubmedqa,evidence_appraisal,Is determination between complete and incomplete traumatic spinal cord injury clinically relevant?,maybe
+pubmedqa-25371231,pubmedqa,evidence_appraisal,Is vitamin D insufficiency or deficiency related to the development of osteochondritis dissecans?,maybe
+pubmedqa-15381614,pubmedqa,evidence_appraisal,Cutaneous melanoma in a multiethnic population: is this a different disease?,maybe
+pubmedqa-25779009,pubmedqa,evidence_appraisal,Bactericidal activity of 3 cutaneous/mucosal antiseptic solutions in the presence of interfering substances: Improvement of the NF EN 13727 European Standard?,maybe
+pubmedqa-17105833,pubmedqa,evidence_appraisal,Empiric treatment of uncomplicated urinary tract infection with fluoroquinolones in older women in Israel: another lost treatment option?,maybe
+pubmedqa-17076590,pubmedqa,evidence_appraisal,Counter sampling combined with medical provider education: do they alter prescribing behavior?,maybe
+pubmedqa-17691856,pubmedqa,evidence_appraisal,Midwives' competence: is it affected by working in a rural location?,maybe
+pubmedqa-19155657,pubmedqa,evidence_appraisal,Does accompanying metabolic syndrome contribute to heart dimensions in hypertensive patients?,maybe
+pubmedqa-21080127,pubmedqa,evidence_appraisal,Can implant retention be recommended for treatment of infected TKA?,maybe
+pubmedqa-12630042,pubmedqa,evidence_appraisal,Does body mass index (BMI) influence morbidity and long-term survival in gastric cancer patients after gastrectomy?,maybe
+pubmedqa-16392897,pubmedqa,evidence_appraisal,BCRABL transcript detection by quantitative real-time PCR : are correlated results possible from homebrew assays?,maybe
+pubmedqa-22302658,pubmedqa,evidence_appraisal,Does limb-salvage surgery offer patients better quality of life and functional capacity than amputation?,maybe
+pubmedqa-23360491,pubmedqa,evidence_appraisal,Is the processing of affective prosody influenced by spatial attention?,maybe
+pubmedqa-10340286,pubmedqa,evidence_appraisal,Is there a role for leukocyte and CRP measurements in the diagnosis of acute appendicitis in the elderly?,maybe
+pubmedqa-22954812,pubmedqa,evidence_appraisal,Are bipolar disorders underdiagnosed in patients with depressive episodes?,maybe
+pubmedqa-20197761,pubmedqa,evidence_appraisal,Is irritable bowel syndrome a diagnosis of exclusion?,maybe
+pubmedqa-25571931,pubmedqa,evidence_appraisal,Do elderly patients call 911 when presented with clinical scenarios suggestive of acute stroke?,maybe
+pubmedqa-20971618,pubmedqa,evidence_appraisal,"Are lifetime prevalence of impetigo, molluscum and herpes infection really increased in children having atopic dermatitis?",maybe
+pubmedqa-25793749,pubmedqa,evidence_appraisal,Do Web-based and clinic samples of gay men living with HIV differ on self-reported physical and psychological symptoms?,maybe
+pubmedqa-18284441,pubmedqa,evidence_appraisal,"Expression of c-kit protooncogen in hepatitis B virus-induced chronic hepatitis, cirrhosis and hepatocellular carcinoma: has it a diagnostic role?",maybe
+pubmedqa-23860049,pubmedqa,evidence_appraisal,Do we need imaging to diagnose appendicitis in children?,maybe
+pubmedqa-25079920,pubmedqa,evidence_appraisal,Do parents recall and understand children's weight status information after BMI screening?,maybe
+pubmedqa-20736672,pubmedqa,evidence_appraisal,Does perspective-taking increase patient satisfaction in medical encounters?,maybe
+pubmedqa-16361634,pubmedqa,evidence_appraisal,Women with synchronous primary cancers of the endometrium and ovary: do they have Lynch syndrome?,maybe
+pubmedqa-12790890,pubmedqa,evidence_appraisal,Is the cell death in mesial temporal sclerosis apoptotic?,maybe
+pubmedqa-17578985,pubmedqa,evidence_appraisal,Parasacral sciatic nerve block: does the elicited motor response predict the success rate?,maybe
+pubmedqa-15787677,pubmedqa,evidence_appraisal,Does aerobic fitness influence microvascular function in healthy adults at risk of developing Type 2 diabetes?,maybe
+pubmedqa-19711462,pubmedqa,evidence_appraisal,Standardizing care in medical oncology: are Web-based systems the answer?,maybe
+pubmedqa-24591144,pubmedqa,evidence_appraisal,Are the elderly with oropharyngeal carcinoma undertreated?,maybe
+pubmedqa-23386371,pubmedqa,evidence_appraisal,CPAP therapy in patients with idiopathic pulmonary fibrosis and obstructive sleep apnea: does it offer a better quality of life and sleep?,maybe
+pubmedqa-23149821,pubmedqa,evidence_appraisal,Should HIV-infected patients be screened for silent myocardial ischaemia using gated myocardial perfusion SPECT?,maybe
+pubmedqa-18800356,pubmedqa,evidence_appraisal,The FOOTSTEP self-management foot care programme: are rheumatoid arthritis patients physically able to participate?,maybe
+pubmedqa-25103647,pubmedqa,evidence_appraisal,Does government assistance improve utilization of eye care services by low-income individuals?,maybe
+pubmedqa-18802997,pubmedqa,evidence_appraisal,Can calprotectin predict relapse risk in inflammatory bowel disease?,maybe
+pubmedqa-16538201,pubmedqa,evidence_appraisal,Does use of hydrophilic guidewires significantly improve technical success rates of peripheral PTA?,maybe
+pubmedqa-20101129,pubmedqa,evidence_appraisal,Is prophylactic fixation a cost-effective method to prevent a future contralateral fragility hip fracture?,maybe
+pubmedqa-22849512,pubmedqa,evidence_appraisal,Are neighbourhood social capital and availability of sports facilities related to sports participation among Dutch adolescents?,maybe
+pubmedqa-19351635,pubmedqa,evidence_appraisal,Do older patients receive adequate stroke care?,maybe
+pubmedqa-16735905,pubmedqa,evidence_appraisal,Does the severity of obstructive sleep apnea predict patients requiring high continuous positive airway pressure?,maybe
+pubmedqa-11034241,pubmedqa,evidence_appraisal,Is routine intraoperative frozen-section examination of sentinel lymph nodes in breast cancer worthwhile?,maybe
+pubmedqa-21914194,pubmedqa,evidence_appraisal,Health care for immigrants in Europe: is there still consensus among country experts about principles of good practice?,maybe
+pubmedqa-22491528,pubmedqa,evidence_appraisal,Combining process indicators to evaluate quality of care for surgical patients with colorectal cancer: are scores consistent with short-term outcome?,maybe
+pubmedqa-11247896,pubmedqa,evidence_appraisal,Can APC mutation analysis contribute to therapeutic decisions in familial adenomatous polyposis?,maybe
+pubmedqa-19145527,pubmedqa,evidence_appraisal,Do emergency medical services professionals think they should participate in disease prevention?,maybe
+pubmedqa-25636371,pubmedqa,evidence_appraisal,Is it possible to stop treatment with nucleos(t)ide analogs in patients with e-antigen negative chronic hepatitis B?,maybe
+pubmedqa-25735444,pubmedqa,evidence_appraisal,Rectal cancer threatening or affecting the prostatic plane: is partial prostatectomy oncologically adequate?,maybe
+pubmedqa-24995509,pubmedqa,evidence_appraisal,HIF1A as a major vascular endothelial growth factor regulator: do its polymorphisms have an association with age-related macular degeneration?,maybe
+pubmedqa-28011794,pubmedqa,evidence_appraisal,Can Ambu self-inflating bag and Neopuff infant resuscitator provide adequate and safe manual inflations for infants up to 10 kg weight?,maybe
+pubmedqa-9140335,pubmedqa,evidence_appraisal,Does fluoridation reduce the use of dental services among adults?,maybe
+pubmedqa-19103915,pubmedqa,evidence_appraisal,Are home sampling kits for sexually transmitted infections acceptable among men who have sex with men?,maybe
+pubmedqa-19578820,pubmedqa,evidence_appraisal,Are opioid dependence and methadone maintenance treatment (MMT) documented in the medical record?,maybe
+pubmedqa-12626177,pubmedqa,evidence_appraisal,Can the Internet be used to improve sexual health awareness in web-wise young people?,maybe
+pubmedqa-27146470,pubmedqa,evidence_appraisal,Are tuberculosis patients adherent to prescribed treatments in China?,maybe

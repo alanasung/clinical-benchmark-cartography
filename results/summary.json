@@ -1,0 +1,265 @@
+{
+  "n_items": {
+    "medmcqa": 2000,
+    "medqa": 1273,
+    "medxpertqa": 2450,
+    "pubmedqa": 1000
+  },
+  "validation_vs_medxpertqa_experts": {
+    "system_kappa": 0.6128438748806786,
+    "system_agreement": 0.6591836734693878,
+    "task_kappa_on_mappable": 0.5299876241093774,
+    "task_agreement_on_mappable": 0.6880733944954128,
+    "task_mappable_share": 0.9787755102040816,
+    "medxpertqa_own_task_taxonomy": [
+      "Basic Science",
+      "Diagnosis",
+      "Treatment"
+    ]
+  },
+  "H1": {
+    "eff_tasks_medqa": [
+      5.44327208165996,
+      5.1251355530354425,
+      5.715260972350196
+    ],
+    "eff_tasks_medxpertqa": [
+      5.669259014076724,
+      5.390971031897036,
+      5.981760595795916
+    ],
+    "eff_tasks_medxpertqa_length_matched": [
+      5.707450021082672,
+      5.410756140683781,
+      6.021699156471418
+    ],
+    "ratio_medxpertqa_over_medqa": 1.0415167437942672,
+    "ratio_length_matched": 1.0485329293593109,
+    "novel_task_mass_medxpertqa_vs_medqa": 0.021224489795918365,
+    "novel_task_mass_length_matched": 0.019019019019019014,
+    "jsd_task": 0.023683659792838485,
+    "jsd_system": 0.03259276588382229,
+    "jsd_lexical": 0.03708291266864249,
+    "eff_systems_medqa": 11.255124329930624,
+    "eff_systems_medxpertqa": 10.613234410011934,
+    "median_stem_words": {
+      "medmcqa": 9.0,
+      "medqa": 114.0,
+      "medxpertqa": 102.0,
+      "pubmedqa": 13.0
+    },
+    "verdict": "supported"
+  },
+  "H2": {
+    "restraint_gold_share": {
+      "medmcqa": 0.002,
+      "medqa": 0.015710919088766692,
+      "medxpertqa": 0.030204081632653063,
+      "pubmedqa": 0.11
+    },
+    "judgment_stem_share": {
+      "medmcqa": 0.006,
+      "medqa": 0.01728201099764336,
+      "medxpertqa": 0.030612244897959183,
+      "pubmedqa": 0.0
+    },
+    "restraint_gold_count": {
+      "medmcqa": 4,
+      "medqa": 20,
+      "medxpertqa": 74,
+      "pubmedqa": 110
+    },
+    "verdict": "mixed"
+  },
+  "H3": {
+    "spearman_system_x_task": {
+      "medmcqa~medqa": 0.6273638536082308,
+      "medmcqa~medxpertqa": 0.5949657993623125,
+      "medqa~medxpertqa": 0.8160478542172784
+    },
+    "spearman_task": {
+      "medmcqa~medqa": 0.7545454545454545,
+      "medmcqa~medxpertqa": 0.6605939689883975,
+      "medqa~medxpertqa": 0.9248315565837565
+    },
+    "shared_empty_clinical_cells": [
+      "cardiovascular|ethics_communication",
+      "respiratory|adverse_effects",
+      "respiratory|prevention",
+      "respiratory|ethics_communication",
+      "gastrointestinal|ethics_communication",
+      "renal_urinary|ethics_communication",
+      "renal_urinary|clinical_judgment",
+      "reproductive_obstetric|adverse_effects",
+      "reproductive_obstetric|ethics_communication",
+      "endocrine|adverse_effects",
+      "endocrine|ethics_communication",
+      "endocrine|clinical_judgment",
+      "heme_onc_immune|adverse_effects",
+      "heme_onc_immune|ethics_communication",
+      "heme_onc_immune|clinical_judgment",
+      "infectious|adverse_effects",
+      "infectious|ethics_communication",
+      "musculoskeletal|adverse_effects",
+      "musculoskeletal|prevention",
+      "musculoskeletal|ethics_communication",
+      "nervous|adverse_effects",
+      "nervous|prevention",
+      "nervous|ethics_communication",
+      "nervous|clinical_judgment",
+      "psychiatric|adverse_effects",
+      "psychiatric|prevention",
+      "psychiatric|ethics_communication",
+      "psychiatric|clinical_judgment",
+      "skin|adverse_effects",
+      "skin|prevention",
+      "skin|ethics_communication",
+      "skin|clinical_judgment",
+      "eye_ent|adverse_effects",
+      "eye_ent|prevention",
+      "eye_ent|ethics_communication",
+      "eye_ent|clinical_judgment"
+    ],
+    "n_shared_empty_clinical_cells": 36,
+    "verdict": "supported"
+  },
+  "H4": {
+    "corpus_docs": 114736,
+    "near_duplicates_removed": 4029,
+    "results": {
+      "medmcqa": {
+        "n": 2000,
+        "chance": 0.25,
+        "association_acc": 0.4845,
+        "association_margin_over_chance": 0.2345,
+        "association_relative_lift": 1.938,
+        "p_value": 7.514221909800066e-113,
+        "longest_option_acc": 0.287
+      },
+      "medqa": {
+        "n": 1273,
+        "chance": 0.19999999999999998,
+        "association_acc": 0.2749410840534171,
+        "association_margin_over_chance": 0.07494108405341712,
+        "association_relative_lift": 1.3747054202670856,
+        "p_value": 8.16591859491917e-11,
+        "longest_option_acc": 0.2128829536527887
+      },
+      "medxpertqa": {
+        "n": 2450,
+        "chance": 0.1,
+        "association_acc": 0.10530612244897959,
+        "association_margin_over_chance": 0.005306122448979586,
+        "association_relative_lift": 1.0530612244897959,
+        "p_value": 0.1992071110679929,
+        "longest_option_acc": 0.09142857142857143
+      }
+    },
+    "verdict": "supported"
+  },
+  "H5": {
+    "system_kappa_vs_experts": 0.6128438748806786,
+    "ami_ruleA_system_vs_ruleB_topic": {
+      "medmcqa": 0.119075155075871,
+      "medqa": 0.19345516942195362,
+      "medxpertqa": 0.22801136115925583,
+      "pubmedqa": 0.09733683822864082,
+      "pooled": 0.16506290894474024
+    },
+    "disagreement_share": {
+      "medmcqa": 0.653,
+      "medqa": 0.6543597800471328,
+      "medxpertqa": 0.5710204081632653,
+      "pubmedqa": 0.598
+    },
+    "verdict": "supported"
+  },
+  "robustness_post_hoc": {
+    "H1_ratio_95ci": [
+      0.9681055728969735,
+      1.1289554017502754
+    ],
+    "system_breadth_diff_medxpertqa_minus_medqa_95ci": [
+      -1.2942978438026436,
+      -0.016465762137193644
+    ],
+    "system_breadth_diff_share_below_zero": 0.977,
+    "medxpertqa_system_breadth_if_msk_matched_medqa": 11.342128271772157,
+    "H2_restraint_95ci": {
+      "medmcqa": [
+        0.000778027307051057,
+        0.005131351785076866
+      ],
+      "medqa": [
+        0.010193151979633906,
+        0.024142715263576232
+      ],
+      "medxpertqa": [
+        0.02412801819784297,
+        0.0377510646071515
+      ],
+      "pubmedqa": [
+        0.09207937267185709,
+        0.1309054989468759
+      ]
+    },
+    "H2_judgment_95ci": {
+      "medmcqa": [
+        0.0034355943769362337,
+        0.010458448336941664
+      ],
+      "medqa": [
+        0.011440149855817545,
+        0.026028447745078856
+      ],
+      "medxpertqa": [
+        0.024491701121422797,
+        0.0382024302649748
+      ],
+      "pubmedqa": [
+        2.168404344971009e-19,
+        0.003826758485555125
+      ]
+    },
+    "H3_spearman_excluding_cells_empty_everywhere": {
+      "medmcqa~medqa": 0.6017456991072436,
+      "medmcqa~medxpertqa": 0.5574278402000432,
+      "medqa~medxpertqa": 0.807830720277638
+    },
+    "H3_spearman_of_residuals_vs_independence": {
+      "medmcqa~medqa": 0.25080230245726565,
+      "medmcqa~medxpertqa": 0.20616968563523663,
+      "medqa~medxpertqa": 0.09577307830646989
+    },
+    "H3_mean_prob_shared_empty_cells_are_empty_under_independence": {
+      "medmcqa": 0.589078827993496,
+      "medqa": 0.5462646791423297,
+      "medxpertqa": 0.29814860893299366
+    },
+    "H4_stem_option_word_overlap_acc": {
+      "medmcqa": 0.255,
+      "medqa": 0.1743912018853103,
+      "medxpertqa": 0.0946938775510204
+    },
+    "H4_association_ci95": {
+      "medmcqa": [
+        0.4626481664667723,
+        0.5064112619989464
+      ],
+      "medqa": [
+        0.25111898249263537,
+        0.3001173937688078
+      ],
+      "medxpertqa": [
+        0.09376354436631953,
+        0.11808447741685132
+      ]
+    }
+  },
+  "unclassified_task_rate": {
+    "medmcqa": 0.021,
+    "medqa": 0.003927729772191673,
+    "medxpertqa": 0.004489795918367347,
+    "pubmedqa": 0.0
+  }
+}
