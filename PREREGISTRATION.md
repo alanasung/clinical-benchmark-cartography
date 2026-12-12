@@ -87,4 +87,38 @@ reported as their own category rather than thrown away.
 
 ## Amendments
 
-(none yet)
+Made after the first run, before writing up. Each one is a fix to Ruler A, not a change to a
+hypothesis or threshold.
+
+1. **Restraint detector, false positives.** A spot-check of the flagged keys found "Referred pain
+   (Rovsing sign)" matching *refer*, and drug switches ("Discontinue methimazole, start
+   propylthiouracil") counting as restraint. Both are excluded now. First-run restraint shares
+   were 0.25% / 1.6% / 3.1% (MedMCQA / MedQA / MedXpertQA).
+2. **Restraint detector, misses.** On the draft gap items, written as restraint answers, the
+   first detector recognised only 10 of 24 keys ("No antibiotic treatment", "Hospital admission
+   for sepsis evaluation" and others were missed). Phrases were added, so its recall on those
+   items (21/24) is now in-sample and should not be quoted as a validation figure.
+3. **Task rule for management lead-ins.** "Most appropriate next step in management" was always
+   labelled *management*, even when the key was "Reassurance". Such items are now labelled from
+   the key: *clinical judgment* for restraint or escalation, *investigation* for a test. This
+   raised MedXpertQA's judgment-stem share from 1.4% to 3.1%, which moved H2 from "supported" to
+   "mixed". I report the stricter result.
+4. **Lead-in coverage.** Bare "management" and "course of action" were added to the management
+   rule. On the first run, items like "What should be management:" were falling through to recall.
+
+## Post-hoc checks added in review (not pre-registered)
+
+These were added after the results existed. They qualify the verdicts above and don't replace
+them.
+
+- H1: a bootstrap CI for the ratio itself (0.97 to 1.13) and for the difference in organ-system
+  breadth (-1.29 to -0.02). Plus a counterfactual: MedXpertQA's breadth with its
+  musculoskeletal share set to MedQA's.
+- H2: Wilson 95% intervals on every share.
+- H3: Spearman correlation recomputed after excluding cells empty in all three benchmarks, and
+  on observed/expected residuals under system x task independence (0.10 to 0.25). Also the
+  Poisson probability that each "shared empty" cell would be empty given the marginals.
+  **Conclusion: the pre-registered statistic mostly reflects shared marginals.** The cell-level
+  claim is withdrawn. The task-level claim stands.
+- H4: a stem-option word-overlap baseline (17% on MedQA, below chance), to rule out the options
+  simply echoing the stem.
