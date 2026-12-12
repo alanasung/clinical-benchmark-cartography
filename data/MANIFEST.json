@@ -1,0 +1,18 @@
+{
+  "medqa": {
+    "url": "https://raw.githubusercontent.com/gersteinlab/MedAgents/main/datasets/MedQA/test.jsonl",
+    "sha256": "cfa75cbcc53c29b023752b0a395ff49d8202121041392735ae44771a5ec734a3"
+  },
+  "medxpertqa": {
+    "url": "https://raw.githubusercontent.com/TsinghuaC3I/MedXpertQA/main/eval/data/medxpertqa/input/medxpertqa_text_input.jsonl",
+    "sha256": "1752383562a639319d738e0e83bc76f76c1da039d4f93bece869080b6e6da43f"
+  },
+  "pubmedqa": {
+    "url": "https://raw.githubusercontent.com/pubmedqa/pubmedqa/master/data/ori_pqal.json",
+    "sha256": "8b3276be8942ebbd77f3ddcda12c1749bf0e490045a736fd8438ee40cf37a41d"
+  },
+  "medmcqa": {
+    "url": "https://github.com/zenineasa/MedMCQASplit.git",
+    "commit": "8e890f21e1cdd53d223b84a4923ef447d0f30f8e"
+  }
+}
