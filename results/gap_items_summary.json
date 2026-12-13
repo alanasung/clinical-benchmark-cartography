@@ -5,6 +5,15 @@
   "population_match": 0.9583333333333334,
   "restraint_key_detected": 0.875,
   "key_is_longest_option": 0.041666666666666664,
+  "key_length_rank_counts": [
+    3,
+    4,
+    6,
+    11,
+    0
+  ],
+  "best_fixed_length_rank_acc": 0.4583333333333333,
+  "key_length_rank_uniform_p": 0.007565826113654102,
   "association_solver_acc": 0.2916666666666667,
   "chance": 0.2
 }
