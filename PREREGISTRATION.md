@@ -137,4 +137,5 @@ them.
   systems is 0.14 to 0.17.
 - Gap items: the key's length rank among the 5 options is far from uniform (counts 3, 4, 6, 11,
   0 from shortest to longest; chi-square p = 0.008). "Pick the second-longest option" scores 46%
-  against 20% chance. Removing the longest-option cue overshot into a new one.
+  against 20% chance. Removing the longest-option cue overshot into a new one. Rebalancing 7
+  items' option wording (no change to which option is keyed) brings the counts to 4, 5, 6, 4, 5.

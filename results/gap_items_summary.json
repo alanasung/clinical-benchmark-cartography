@@ -4,16 +4,16 @@
   "system_match": 0.8333333333333334,
   "population_match": 0.9583333333333334,
   "restraint_key_detected": 0.875,
-  "key_is_longest_option": 0.041666666666666664,
+  "key_is_longest_option": 0.20833333333333334,
   "key_length_rank_counts": [
-    3,
     4,
+    5,
     6,
-    11,
-    0
+    4,
+    5
   ],
-  "best_fixed_length_rank_acc": 0.4583333333333333,
-  "key_length_rank_uniform_p": 0.007565826113654102,
+  "best_fixed_length_rank_acc": 0.25,
+  "key_length_rank_uniform_p": 0.9648976045676421,
   "association_solver_acc": 0.2916666666666667,
   "chance": 0.2
 }
