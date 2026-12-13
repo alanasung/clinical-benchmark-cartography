@@ -280,6 +280,40 @@ def main():
     R["H4_stem_option_word_overlap_acc"] = ov
     R["H4_association_ci95"] = {b: [float(x) for x in proportion_confint(
         int(round(h4[b]["association_acc"] * h4[b]["n"])), h4[b]["n"], method="wilson")] for b in MC}
+    # H2: is "rising across generations" more than noise? MedXpertQA vs MedQA, two proportions
+    from statsmodels.stats.proportion import confint_proportions_2indep, test_proportions_2indep  # noqa: E402
+    cq, nq = int(mq.restraint_gold.sum()), len(mq)
+    cx, nx = int(mxq.restraint_gold.sum()), len(mxq)
+    R["H2_restraint_diff_medxpertqa_minus_medqa"] = {
+        "diff": cx / nx - cq / nq,
+        "ci95_newcombe": [float(x) for x in confint_proportions_2indep(cx, nx, cq, nq, method="newcomb")],
+        "p_value": float(test_proportions_2indep(cx, nx, cq, nq).pvalue),
+    }
+
+    # H4: "flat across task types" is a null claim, so give it a test and intervals
+    from scipy.stats import chi2_contingency  # noqa: E402
+    by_task = by_task.assign(n_correct=lambda d: (d["mean"] * d["count"]).round().astype(int))
+    ci = [proportion_confint(k, n, method="wilson") for k, n in zip(by_task.n_correct, by_task["count"])]
+    by_task["ci_lo"], by_task["ci_hi"] = [c[0] for c in ci], [c[1] for c in ci]
+    by_task.drop(columns="n_correct").to_csv(f"{OUT}/tables/association_by_task.csv", index=False)
+    R["H4_homogeneity_across_tasks_chi2_p"] = {}
+    for b in MC:
+        d = by_task[(by_task.benchmark == b) & (by_task["count"] >= 20) & (by_task.task != "unclassified")]
+        tab = np.stack([d.n_correct, d["count"] - d.n_correct], 1)
+        R["H4_homogeneity_across_tasks_chi2_p"][b] = float(chi2_contingency(tab)[1])
+
+    # Ruler B: NMF topics depend on the pool and the initialisation, so refit with other seeds
+    ruler_b = []
+    for sd in range(5):
+        r_ = np.random.default_rng(100 + sd)
+        pi_ = np.concatenate([r_.choice(np.flatnonzero(lab.benchmark == b), N_EQ, replace=False) for b in ALL])
+        L_ = LexicalRuler(n_topics=30, seed=100 + sd).fit([texts[i] for i in pi_]).transform(texts)
+        row = {b: cv.effective_number(cv.profile(L_[(lab.benchmark == b).values])) for b in ALL}
+        row["ami_pooled"] = adjusted_mutual_info_score(lab.system, L_.argmax(1))
+        ruler_b.append(row)
+    rb = pd.DataFrame(ruler_b)
+    R["ruler_b_seed_range"] = {c: [float(rb[c].min()), float(rb[c].max())] for c in rb.columns}
+    R["ruler_b_medmcqa_broadest_in_all_seeds"] = bool((rb[ALL].idxmax(axis=1) == "medmcqa").all())
     S["robustness_post_hoc"] = R
 
     lab.drop(columns=["cell"]).to_csv(f"{OUT}/tables/items_labeled.csv", index=False)
