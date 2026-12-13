@@ -87,10 +87,15 @@ Three observations I think are worth following up, each still tentative:
 
 `items/gap_items_draft.jsonl` holds 24 draft items. Each targets the restraint or escalation
 gap, and each has action-type distractors. Ruler A places 21 of 24 in the intended task cell.
-The key is the longest option in 1 of 24; my first draft failed this at 17 of 24, and the check
-caught it. But the rewrite overshot: the key is now the *second*-longest option in 11 of 24, so
-"pick the second-longest" scores 46% against 20% chance. The check now tests every length rank,
-and the options need another pass before any review. The items are **unreviewed** and are not a result. They show the item format I'd
+Option length is now balanced: across the 24 items the key sits at each length rank (shortest to
+longest) 4, 5, 6, 4 and 5 times, so no fixed-length rule beats 25%. Getting there took three
+passes. The first draft keyed the longest option in 17 of 24; the fix overshot to the
+second-longest in 11 of 24 (46% for that rule), which is why the check tests every rank.
+
+A bigger problem remains: every key is a restraint or escalation answer, so a model that simply
+prefers "do less" would score perfectly without knowing when restraint is right. The full set
+needs matched foils, items with the same kind of stem where acting is correct and restraint is a
+distractor. The items are **unreviewed** and are not a result. They show the item format I'd
 validate in Thread C.
 
 ## Next steps (about 10 weeks part-time)
@@ -101,7 +106,7 @@ The scope is deliberately cuttable.
 |---|---|---|---|
 | 1-2 | **Onramp: reproduce a Competency-Gaps coverage map** for MedQA with Gemma 2 2B and Gemma Scope layer 20 (`scripts/run_sae_ruler.py`). Repeat the paper's robustness check (drop 20% of items, 100 runs). | Coverage map and missing / under / over feature lists | Does my pipeline match the reference implementation? If not, use the lab's code. |
 | 3-5 | **Thread A: longitudinal map** over MedMCQA, MedQA and MedXpertQA. Replace the length control with a *difficulty-matched* control: fit an IRT model on several open models' responses, then compare coverage inside difficulty strata. Then repeat with a second SAE (Llama Scope on Llama 3.1 8B). | Coverage maps over generations, with agreement between Ruler A and the SAE ruler | Do the SAE ruler and the blueprint agree on the task-axis gap? If not, which one is wrong, checked by hand on disagreement items? |
-| 6-8 | **Thread C: gap-guided items.** Clinician review of about 100 restraint, escalation and uncertainty items (the 24 drafts are a seed). Check they activate the predicted SAE region, then test whether models near ceiling on MedQA drop on them. | Released, validated item set | If models don't drop, the gap is in coverage, not competency. That is still a finding. |
+| 6-8 | **Thread C: gap-guided items.** Clinician review of about 100 restraint, escalation and uncertainty items (the 24 drafts are a seed), each paired with a foil where acting is correct. Check they activate the predicted SAE region, then test whether models near ceiling on MedQA drop on them. | Released, validated item set | If models don't drop, the gap is in coverage, not competency. That is still a finding. |
 | 9-10 | **Write-up** | Results section and an open tool (benchmark + model in, coverage map out) | — |
 
 **Open questions:**
