@@ -89,9 +89,9 @@ The key is the longest option in 1 of 24; my first draft failed this at 17 of 24
 caught it. The items are **unreviewed** and are not a result. They show the item format I'd
 validate in Thread C.
 
-## Proposed project (about 10 weeks part-time)
+## Next steps (about 10 weeks part-time)
 
-This maps onto the threads in the project description. The scope is deliberately cuttable.
+The scope is deliberately cuttable.
 
 | Weeks | Goal | Concrete output | Decision point |
 |---|---|---|---|
@@ -129,4 +129,4 @@ pytest -q
 `src/cartography/`: data loading, rulers, coverage metrics (including both papers' definitions),
 shortcut solver, SAE ruler · `scripts/`: analysis, figures, SAE runner · `items/`: draft gap items ·
 `eval/`: model accuracy (needs an API key; `--mock` only tests the pipeline) · `annotation/`:
-hand validation · `notes/`: notes.
+hand validation.
