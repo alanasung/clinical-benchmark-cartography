@@ -122,3 +122,19 @@ them.
   claim is withdrawn. The task-level claim stands.
 - H4: a stem-option word-overlap baseline (17% on MedQA, below chance), to rule out the options
   simply echoing the stem.
+
+### Second review round (also post-hoc)
+
+- H2: the rise in restraint-keyed items from MedQA to MedXpertQA is +1.4 points (Newcombe 95% CI
+  0.4 to 2.4, p = 0.005). The three benchmarks also differ in country, format and construction,
+  so "generation" is not the only thing that changes between them.
+- H4: per-task Wilson intervals and a chi-square test of equal solver accuracy across tasks
+  (tasks with at least 20 items). MedQA p = 0.65 and MedXpertQA p = 0.96, but MedQA's per-task
+  intervals are about ±5 points wide, so differences of that size are not ruled out. MedMCQA is
+  not flat (p = 0.02).
+- Ruler B: NMF refit on 5 other pools and seeds. Effective topics move by about 1 (MedMCQA 25.4
+  to 26.4) and MedMCQA is the broadest benchmark in every refit. Pooled AMI with Ruler A
+  systems is 0.14 to 0.17.
+- Gap items: the key's length rank among the 5 options is far from uniform (counts 3, 4, 6, 11,
+  0 from shortest to longest; chi-square p = 0.008). "Pick the second-longest option" scores 46%
+  against 20% chance. Removing the longest-option cue overshot into a new one.

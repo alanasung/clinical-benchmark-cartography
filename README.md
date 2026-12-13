@@ -58,9 +58,9 @@ proportions. Checks marked *post-hoc* were added in review and were not pre-regi
 | | Pre-registered verdict | What the evidence supports |
 |---|---|---|
 | **H1. Harder is not broader** | Supported | The effective number of tasks is 5.67 for MedXpertQA and 5.44 for MedQA. The ratio is 1.04 (95% CI 0.97 to 1.13), inside the ±20% band. Only 2.1% of MedXpertQA items sit in task cells that MedQA barely uses. *Caveat:* "harder" is taken from the MedXpertQA paper, not measured here, and the length-matched control is weak because the two benchmarks have similar stem lengths. |
-| **H2. Restraint is rarely the answer** | Mixed | Restraint or escalation is the keyed answer in 0.2%, 1.6% and 3.0% of MedMCQA, MedQA and MedXpertQA items (CI for MedXpertQA: 2.4% to 3.8%). Judgment-call stems are 3.1% of MedXpertQA (CI 2.4% to 3.8%), which straddles my 3% threshold. The verdict is a threshold call, so the honest summary is "rare, and rising across generations". |
+| **H2. Restraint is rarely the answer** | Mixed | Restraint or escalation is the keyed answer in 0.2%, 1.6% and 3.0% of MedMCQA, MedQA and MedXpertQA items (CI for MedXpertQA: 2.4% to 3.8%). Judgment-call stems are 3.1% of MedXpertQA (CI 2.4% to 3.8%), which straddles my 3% threshold. The verdict is a threshold call, so the honest summary is "rare, and higher in MedXpertQA than MedQA": +1.4 points (95% CI 0.4 to 2.4, p = 0.005, *post-hoc*). The benchmarks also differ in country and format, so this is not clean evidence of a trend over time. |
 | **H3. Blind spots are shared** | Supported as specified, but weaker than it looks | The footprints correlate (Spearman 0.59 to 0.82). *Post-hoc:* once each benchmark's own system and task marginals are factored out, the correlation drops to 0.10 to 0.25. Most of the shared empty cells would be empty by chance given those marginals (probability 0.30 to 0.59). The shared blind spot is the **task axis itself**: every benchmark under-samples judgment, ethics and adverse-effect tasks. There is no evidence of extra shared gaps at the level of individual cells. |
-| **H4. Association beats chance** | Supported | A solver that only scores word co-occurrence in a MedMCQA-derived corpus reaches 27.5% on MedQA (chance 20%, CI 25.1% to 30.0%). *Post-hoc:* plain stem-option word overlap scores 17%, so this is association, not answer options echoing the stem. The lift is flat across MedQA task types (diagnosis 28%, management 28%, recall 29%). It is at chance on MedXpertQA. That benchmark's construction (difficulty filtering, option synthesis) could remove this shortcut by design, so this is not evidence that it measures a different construct. MedMCQA's 48% is inflated by sharing a source with the corpus. |
+| **H4. Association beats chance** | Supported | A solver that only scores word co-occurrence in a MedMCQA-derived corpus reaches 27.5% on MedQA (chance 20%, CI 25.1% to 30.0%). *Post-hoc:* plain stem-option word overlap scores 17%, so this is association, not answer options echoing the stem. Across MedQA task types the lift shows no detectable difference (diagnosis 28%, management 28%, recall 29%; chi-square p = 0.65, *post-hoc*), but each rate is only known to about ±5 points. On MedMCQA it is not flat (p = 0.02). It is at chance on MedXpertQA. That benchmark's construction (difficulty filtering, option synthesis) could remove this shortcut by design, so this is not evidence that it measures a different construct. MedMCQA's 48% is inflated by sharing a source with the corpus. |
 | **H5. Rulers mostly agree** | Supported | Ruler A vs the experts: kappa 0.61 (system) and 0.53 (task). Ruler A vs Ruler B: AMI 0.17. |
 
 ![Task footprint](results/figures/task_footprint.png)
@@ -68,11 +68,13 @@ proportions. Checks marked *post-hoc* were added in review and were not pre-regi
 Three observations I think are worth following up, each still tentative:
 
 1. **The narrowing is one specialty.** MedXpertQA spans fewer effective organ systems than MedQA
-   (difference CI -1.29 to -0.02, so barely different from zero). It is 20% musculoskeletal
+   (difference CI -1.29 to -0.02, so barely different from zero). This is one of several post-hoc
+   comparisons, and it would not survive any correction for multiplicity. It is 20% musculoskeletal
    against 7% for MedQA. If its musculoskeletal share is set to MedQA's, its breadth (11.3)
    matches MedQA's. This is a candidate *exaggerated* region in the blind-spot sense.
 2. **Topic breadth and task breadth disagree.** By word topics, MedMCQA is the broadest
-   benchmark (26.3 effective topics). By task it is the narrowest (2.5; 79% recall). This is the
+   benchmark (26.3 effective topics, and the broadest in all 5 refits of the topic model with
+   other seeds). By task it is the narrowest (2.5; 79% recall). This is the
    reason I'd add a task axis to any coverage map, including an SAE one.
 3. **The restraint gap is the most clinically relevant gap.** "Reassure and watch", "stop the
    drug" and "send to the ED now" are the correct answer in at most about 3% of items.
@@ -86,7 +88,9 @@ Three observations I think are worth following up, each still tentative:
 `items/gap_items_draft.jsonl` holds 24 draft items. Each targets the restraint or escalation
 gap, and each has action-type distractors. Ruler A places 21 of 24 in the intended task cell.
 The key is the longest option in 1 of 24; my first draft failed this at 17 of 24, and the check
-caught it. The items are **unreviewed** and are not a result. They show the item format I'd
+caught it. But the rewrite overshot: the key is now the *second*-longest option in 11 of 24, so
+"pick the second-longest" scores 46% against 20% chance. The check now tests every length rank,
+and the options need another pass before any review. The items are **unreviewed** and are not a result. They show the item format I'd
 validate in Thread C.
 
 ## Next steps (about 10 weeks part-time)
