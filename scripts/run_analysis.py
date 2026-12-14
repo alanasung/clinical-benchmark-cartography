@@ -302,6 +302,15 @@ def main():
         tab = np.stack([d.n_correct, d["count"] - d.n_correct], 1)
         R["H4_homogeneity_across_tasks_chi2_p"][b] = float(chi2_contingency(tab)[1])
 
+    # H1 rests on Ruler A's task labels (kappa 0.53). Label noise spreads items across
+    # categories and so inflates breadth. MedXpertQA's expert labels show how much, on
+    # the 3 categories both share; MedQA has no expert labels, so the ratio itself
+    # can't be checked this way.
+    cats3 = ["diagnosis", "management", "recall_mechanism"]
+    e_exp = cv.effective_number(cv.profile(cv.one_hot(exp_task[tmask].tolist(), cats3)))
+    e_our = cv.effective_number(cv.profile(cv.one_hot(our_task[tmask].tolist(), cats3)))
+    R["H1_breadth_3cat_medxpertqa"] = {"expert_labels": e_exp, "ruler_a": e_our, "ruler_over_expert": e_our / e_exp}
+
     # Ruler B: NMF topics depend on the pool and the initialisation, so refit with other seeds
     ruler_b = []
     for sd in range(5):

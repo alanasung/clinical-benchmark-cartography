@@ -268,6 +268,11 @@
       "medqa": 0.6454871793070422,
       "medxpertqa": 0.9636890817328763
     },
+    "H1_breadth_3cat_medxpertqa": {
+      "expert_labels": 2.9308145331776245,
+      "ruler_a": 2.997428271706599,
+      "ruler_over_expert": 1.0227287458059489
+    },
     "ruler_b_seed_range": {
       "medmcqa": [
         25.3909087994177,
