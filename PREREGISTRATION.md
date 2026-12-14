@@ -132,6 +132,10 @@ them.
   (tasks with at least 20 items). MedQA p = 0.65 and MedXpertQA p = 0.96, but MedQA's per-task
   intervals are about ±5 points wide, so differences of that size are not ruled out. MedMCQA is
   not flat (p = 0.02).
+- H1 label noise: on MedXpertQA's mappable items, Ruler A's task labels give an effective number
+  of 3.00 against 2.93 from the expert labels (2% higher). Both sit near the maximum of 3, so
+  this is a weak check; MedQA has no expert labels, so the ratio's exposure to label noise
+  can't be measured here.
 - Ruler B: NMF refit on 5 other pools and seeds. Effective topics move by about 1 (MedMCQA 25.4
   to 26.4) and MedMCQA is the broadest benchmark in every refit. Pooled AMI with Ruler A
   systems is 0.14 to 0.17.
