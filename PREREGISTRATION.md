@@ -143,3 +143,10 @@ them.
   0 from shortest to longest; chi-square p = 0.008). "Pick the second-longest option" scores 46%
   against 20% chance. Removing the longest-option cue overshot into a new one. Rebalancing 7
   items' option wording (no change to which option is keyed) brings the counts to 4, 5, 6, 4, 5.
+
+### Third review round (also post-hoc)
+
+- H1 and task breadth with "unclassified" dropped instead of counted as a task: the ratio stays
+  1.04, and MedMCQA's task breadth falls from 2.5 to 2.3. Neither verdict depends on it.
+- H5: bootstrap 95% intervals on the kappas. System 0.59 to 0.63, clear of the 0.5 threshold.
+  Task (not part of the threshold) 0.50 to 0.56.

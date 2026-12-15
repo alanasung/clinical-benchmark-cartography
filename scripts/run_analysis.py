@@ -311,6 +311,28 @@ def main():
     e_our = cv.effective_number(cv.profile(cv.one_hot(our_task[tmask].tolist(), cats3)))
     R["H1_breadth_3cat_medxpertqa"] = {"expert_labels": e_exp, "ruler_a": e_our, "ruler_over_expert": e_our / e_exp}
 
+    # "unclassified" is a ruler failure, not a task, but the pre-registered breadth counts it as
+    # one. Check that H1 and the task-breadth ranking don't lean on it.
+    def eff_clinical(d):
+        d = d[d.task != "unclassified"]
+        return cv.bootstrap(cv.one_hot(d.task.tolist(), CLINICAL_TASKS), cv.effective_number, N_BOOT, N_EQ, SEED)
+
+    ec = {b: eff_clinical(lab[lab.benchmark == b]) for b in MC}
+    R["task_breadth_excluding_unclassified"] = ec
+    R["H1_ratio_excluding_unclassified"] = ec["medxpertqa"][0] / ec["medqa"][0]
+
+    # H5 compares point kappas with a 0.5 threshold; give them intervals
+    kb = np.random.default_rng(SEED + 2)
+    ks, kt = [], []
+    tm = tmask.values
+    for _ in range(N_BOOT):
+        i = kb.integers(0, len(exp_sys), len(exp_sys))
+        ks.append(cohen_kappa_score(exp_sys.iloc[i], our_sys.iloc[i]))
+        j = i[tm[i]]
+        kt.append(cohen_kappa_score(exp_task.iloc[j], our_task.iloc[j]))
+    R["H5_kappa_95ci"] = {"system": [float(np.percentile(ks, 2.5)), float(np.percentile(ks, 97.5))],
+                          "task_on_mappable": [float(np.percentile(kt, 2.5)), float(np.percentile(kt, 97.5))]}
+
     # Ruler B: NMF topics depend on the pool and the initialisation, so refit with other seeds
     ruler_b = []
     for sd in range(5):
