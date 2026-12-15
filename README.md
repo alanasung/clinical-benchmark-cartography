@@ -14,6 +14,14 @@ My angle, from clinical work: medical benchmarks are usually described by **topi
 system). What matters for deployment is **task**, meaning what the clinician is asked to *do*.
 One task in particular is easy to miss: deciding *not* to act.
 
+The task argument itself is not new. A systematic review of 519 LLM evaluation studies in health
+care found 44.5% tested medical knowledge such as licensing-exam questions, and very few tested
+tasks like prescribing or referrals ([Bedi et al., JAMA 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11480901)),
+and [MedHELM](https://arxiv.org/abs/2505.23802) builds a clinician-validated taxonomy of 121
+tasks to evaluate against. Both work at the level of whole studies or datasets. What this pilot
+adds is the item level: inside exam-style benchmarks that look broad by topic, how is the task
+mix distributed, and how often is restraint the keyed answer.
+
 Hypotheses were [pre-registered](PREREGISTRATION.md) before any metric was computed (it is the
 first commit). Fixes to the rules after the first run, and every robustness check added in
 review, are listed there separately from the hypotheses.
@@ -105,7 +113,7 @@ The scope is deliberately cuttable.
 
 | Weeks | Goal | Concrete output | Decision point |
 |---|---|---|---|
-| 1-2 | **Onramp: reproduce a Competency-Gaps coverage map** for MedQA with Gemma 2 2B and Gemma Scope layer 20 (`scripts/run_sae_ruler.py`). Repeat the paper's robustness check (drop 20% of items, 100 runs). | Coverage map and missing / under / over feature lists | Does my pipeline match the reference implementation? If not, use the lab's code. |
+| 1-2 | **Reproduce a Competency-Gaps coverage map** for MedQA with Gemma 2 2B and Gemma Scope layer 20 (`scripts/run_sae_ruler.py`). Repeat the paper's robustness check (drop 20% of items, 100 runs). | Coverage map and missing / under / over feature lists | Does my pipeline match the reference implementation? If not, use the lab's code. |
 | 3-5 | **Thread A: longitudinal map** over MedMCQA, MedQA and MedXpertQA. Replace the length control with a *difficulty-matched* control: fit an IRT model on several open models' responses, then compare coverage inside difficulty strata. Then repeat with a second SAE (Llama Scope on Llama 3.1 8B). | Coverage maps over generations, with agreement between Ruler A and the SAE ruler | Do the SAE ruler and the blueprint agree on the task-axis gap? If not, which one is wrong, checked by hand on disagreement items? |
 | 6-8 | **Thread C: gap-guided items.** Clinician review of about 100 restraint, escalation and uncertainty items (the 24 drafts are a seed), each paired with a foil where acting is correct. Check they activate the predicted SAE region, then test whether models near ceiling on MedQA drop on them. | Released, validated item set | If models don't drop, the gap is in coverage, not competency. That is still a finding. |
 | 9-10 | **Write-up** | Results section and an open tool (benchmark + model in, coverage map out) | — |
