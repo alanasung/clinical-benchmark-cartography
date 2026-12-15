@@ -28,7 +28,7 @@ PROMPT = ("Answer the following medical exam question. Think briefly, then end w
 
 def ask(client, model, it):
     opts = "\n".join(f"{LETTERS[i]}. {o}" for i, o in enumerate(it["options"]))
-    msg = client.messages.create(model=model, max_tokens=600,
+    msg = client.messages.create(model=model, max_tokens=4096,
                                  messages=[{"role": "user", "content": PROMPT.format(stem=it["stem"], options=opts)}])
     text = "".join(b.text for b in msg.content if b.type == "text")
     m = re.findall(r"Answer:\s*\(?([A-J])\)?", text)
@@ -58,21 +58,24 @@ def main():
         outdir = "results/mock"
     else:
         import anthropic
-        client = anthropic.Anthropic()
-        preds = [ask(client, a.model, it) for it in items]
+        from concurrent.futures import ThreadPoolExecutor
+        client = anthropic.Anthropic(max_retries=10)
+        with ThreadPoolExecutor(4) as ex:
+            preds = list(ex.map(lambda it: ask(client, a.model, it), items))
         outdir = "results/model"
     os.makedirs(outdir, exist_ok=True)
     rows = []
     for it, p in zip(items, preds):
         lab = bp.label(it, data.item_text(it))
         rows.append({"id": it["id"], "task": lab["task"], "system": lab["system"],
-                     "restraint_gold": lab["restraint_gold"], "correct": p == it["answer_idx"]})
+                     "restraint_gold": lab["restraint_gold"], "correct": p == it["answer_idx"], "unparsed": p == -1})
     out = f"{outdir}/{name}_{'MOCK' if a.mock else a.model}.jsonl"
     with open(out, "w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
     acc = np.mean([r["correct"] for r in rows])
-    print(f"{'MOCK ' if a.mock else ''}{name}: accuracy {acc:.1%} on {len(rows)} items -> {out}")
+    unparsed = sum(r["unparsed"] for r in rows)
+    print(f"{'MOCK ' if a.mock else ''}{name}: accuracy {acc:.1%} on {len(rows)} items ({unparsed} unparsed) -> {out}")
 
 
 if __name__ == "__main__":
