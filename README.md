@@ -33,7 +33,7 @@ and over a word-topic space, and whether a reasoning-free solver beats chance.
 
 Cannot:
 - what a *model* represents, which needs the SAE ruler and is not run yet;
-- how hard any item is for a model;
+- how hard any item is for a model, beyond one small accuracy run on Claude models (below);
 - anything about ground-truth coverage of medicine. Every coverage claim here is relative to a
   ruler, and the rulers are imperfect (Ruler A agrees with MedXpertQA's expert labels at kappa
   0.61 for organ system and 0.53 for task).
@@ -92,6 +92,24 @@ Three observations I think are worth following up, each still tentative:
 ![Restraint gap](results/figures/restraint_gap.png)
 ![Association shortcut](results/figures/association_shortcut.png)
 
+## Model accuracy (live pilot)
+
+`eval/run_model.py` was run on Claude Haiku 5.5 for a random 300 items of each multiple-choice benchmark and the 24 draft gap items, and on Claude Sonnet 5.5 for 150 MedXpertQA items. One sample per item, a short reasoning prompt ending in "Answer: <letter>", no unparsed answers. Per-item results are in `results/model/`. The script does not log tokens; the cost was an estimated $3.
+
+| benchmark | Haiku 5.5 | Sonnet 5.5 |
+|---|---|---|
+| MedMCQA (train-split sample) | 92.3% (n = 300) | - |
+| MedQA | 90.0% (n = 300) | - |
+| MedXpertQA | 39.0% (n = 300) | 58.7% (n = 150) |
+| draft gap items | 24/24 | - |
+
+What this adds:
+
+- MedQA and MedMCQA are close to saturated for a small current model; MedXpertQA is not. These are the inputs to the accuracy-matched difficulty control for H1, and they say the harder benchmark is the only one where coverage differences can show up in accuracy at all.
+- On MedXpertQA, Haiku's accuracy is low in every task cell with enough items (diagnosis 0.49, n = 45; management 0.40, n = 60; investigation 0.38, n = 74; recall/mechanism 0.33, n = 90). With these n the cells are not distinguishable, so this is the "same slice at higher difficulty" reading so far, not evidence of a task-specific gap.
+- Keyed-restraint items are too rare to score inside the benchmarks (5 in the MedQA sample, 9 in MedXpertQA). The draft gap items are all answered correctly, which is exactly what the warning above predicts: every key is a restraint or escalation answer, so a model that prefers "do less" scores perfectly. They need matched foils before they measure anything.
+- MedMCQA comes from the train split, so its 92% may partly reflect contamination.
+
 ## Draft gap items
 
 `items/gap_items_draft.jsonl` holds 24 draft items. Each targets the restraint or escalation
@@ -133,7 +151,7 @@ Open questions:
   H2 shares as approximate until the 150-item hand validation in `annotation/` is done.
 - MedMCQA is a train-split sample. The association solver's corpus comes from the same source,
   even after removing 4,029 near-duplicates.
-- No model was run. Nothing here measures model competence.
+- The only model run is the accuracy pilot below: two Claude models, a few hundred items per benchmark, one sample each. Nothing here measures what a model represents.
 
 ## Run it
 
