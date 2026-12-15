@@ -10,7 +10,7 @@ suppressed/exaggerated blind-spot framing of
 [Conceptual Blindspots](https://arxiv.org/abs/2506.19708), neither of which has been applied to
 medical benchmarks.
 
-My angle, from clinical work: medical benchmarks are usually described by **topic** (which organ
+The angle here: medical benchmarks are usually described by **topic** (which organ
 system). What matters for deployment is **task**, meaning what the clinician is asked to *do*.
 One task in particular is easy to miss: deciding *not* to act.
 
