@@ -33,7 +33,7 @@ and over a word-topic space, and whether a reasoning-free solver beats chance.
 
 Cannot:
 - what a *model* represents, which needs the SAE ruler and is not run yet;
-- how hard any item is for a model, beyond one small accuracy run on Claude models (below);
+- how hard any item is for models other than two Claude models (below);
 - anything about ground-truth coverage of medicine. Every coverage claim here is relative to a
   ruler, and the rulers are imperfect (Ruler A agrees with MedXpertQA's expert labels at kappa
   0.61 for organ system and 0.53 for task).
@@ -44,6 +44,7 @@ Cannot:
 |---|---|---|
 | A. Clinical blueprint | Organ system x physician task x population, after the USMLE content outline. Transparent regex rules (`src/cartography/blueprint.py`). | Run. Validated against MedXpertQA's expert labels. Hand validation sheet ready (`annotation/`). |
 | B. Lexical topics | TF-IDF + NMF, 30 topics, fit on an equal-size pool from each benchmark | Run |
+| D. LLM task labels | Claude Haiku 5.5 reads each item and its key and picks a task and whether the key is restraint (`eval/llm_ruler.py`). Added after the pilot. | Run on all 5,723 multiple-choice items. Agrees with MedXpertQA's experts better than Ruler A (kappa 0.65 vs 0.53). |
 | C. SAE concepts | Gemma 2 2B + Gemma Scope, layer 20, length-normalised activation sums, Competency-Gaps coverage definitions (`coverage.competency_gap_coverage`, unit-tested) | Code only. Needs a GPU. |
 
 ## Data
@@ -110,6 +111,24 @@ What this adds:
 - Keyed-restraint items are too rare to score inside the benchmarks (5 in the MedQA sample, 9 in MedXpertQA). The draft gap items are all answered correctly, which is exactly what the warning above predicts: every key is a restraint or escalation answer, so a model that prefers "do less" scores perfectly. They need matched foils before they measure anything.
 - MedMCQA comes from the train split, so its 92% may partly reflect contamination.
 
+## Every item, two models, and a second task ruler
+
+Added after the pilot and not pre-registered. Haiku 5.5 answered every MedQA test item and every MedXpertQA item, Sonnet 5.5 every MedXpertQA item (same prompt as above, one sample each, Batches API, about $8). Ruler D, an LLM task labeller, was run on all multiple-choice items for $0.34. `python scripts/analyze_models.py` writes the full tables to [`results/model/ANALYSIS.md`](results/model/ANALYSIS.md).
+
+| | MedQA (1,273) | MedXpertQA (2,450) |
+|---|---|---|
+| Haiku 5.5 | 92.0% [90.4, 93.4] | 40.6% [38.6, 42.5] |
+| Sonnet 5.5 | - | 55.8% [53.8, 57.8] |
+
+What changed with the full runs:
+
+1. Restraint-keyed items are easier, not harder. On MedXpertQA's 74 items whose key is restraint or escalation, Haiku scores 58% against 40% on the rest (+18 points, 95% CI +6.5 to +28.8) and Sonnet 68% against 55% (+12, CI +0.7 to +21.9). So the restraint gap is a gap in how often benchmarks ask, not evidence that models fail when they do ask. It also fits the warning about the draft gap items: if models lean toward "do less", restraint-keyed items flatter them, and only matched foils where acting is correct can tell knowing when to hold back from preferring to.
+2. On MedXpertQA, task predicts correctness beyond organ system (likelihood-ratio test, Haiku p = 0.012, Sonnet p = 0.005), but the effect is small. Adverse-effect and prognosis items are hardest (Haiku 18% and 26%, each on fewer than 70 items), diagnosis, investigation and management sit together around 42%. On MedQA, at 92%, task predicts nothing (p = 0.96), so the saturated benchmark cannot show a task-specific gap at all.
+3. The items models fail are not a narrower slice. The task mix of failed and solved MedXpertQA items differs only slightly (Jensen-Shannon distance 0.007 for Haiku, 0.010 for Sonnet; detectable at this n, permutation p = 0.016 and 0.0005), and their task breadth is the same within its interval (Haiku 5.77 failed vs 5.54 solved). The 976 items both models fail have a task breadth of 5.64, against 5.46 for all of MedQA. This is the accuracy-based version of the difficulty control that the length match could not provide, and it agrees with H1: harder here means harder within much the same task mix.
+4. H1 and H2 do not depend on the regex ruler. Ruler D agrees with the MedXpertQA experts at kappa 0.65 [0.63, 0.68], against 0.53 for Ruler A, and with Ruler A at 0.58 over 10 task classes. Under Ruler D the H1 ratio is 1.09 [1.04, 1.16], still inside the pre-registered ±20% band, though its interval now excludes 1, so MedXpertQA may be slightly broader by task. Restraint-keyed shares rise under Ruler D (MedQA 3.0%, MedXpertQA 4.4%) but stay well under the 10% refutation threshold. The two rulers agree on 59 MedXpertQA restraint items and disagree on 65, so which items count as restraint is still the shakiest label in the study.
+
+Limits: two models from one family, one sample per item, and an LLM labeller that is not a clinician; the expert labels only cover three coarse tasks, so the 10-class Ruler D labels are checked only at that coarse level.
+
 ## Draft gap items
 
 `items/gap_items_draft.jsonl` holds 24 draft items. Each targets the restraint or escalation
@@ -151,7 +170,7 @@ Open questions:
   H2 shares as approximate until the 150-item hand validation in `annotation/` is done.
 - MedMCQA is a train-split sample. The association solver's corpus comes from the same source,
   even after removing 4,029 near-duplicates.
-- The only model run is the accuracy pilot below: two Claude models, a few hundred items per benchmark, one sample each. Nothing here measures what a model represents.
+- The only model runs are accuracy runs on two Claude models, one sample per item. Nothing here measures what a model represents.
 
 ## Run it
 
@@ -160,6 +179,11 @@ pip install -r requirements.txt
 python scripts/run_analysis.py      # downloads data, writes results/ (about 30 s on a laptop)
 python scripts/check_gap_items.py
 pytest -q
+
+# model runs (need ANTHROPIC_API_KEY and `pip install anthropic`; responses are cached in data/cache/)
+python eval/run_model.py --benchmark medxpertqa --n 0 --model claude-sonnet-5-5
+python eval/llm_ruler.py
+python scripts/analyze_models.py
 ```
 
 `src/cartography/`: data loading, rulers, coverage metrics (including both papers' definitions),
