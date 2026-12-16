@@ -109,6 +109,14 @@ def main():
         out[f"restraint_{m}_{b}"] = {"n": int(len(a)), "acc": pa[0], "acc_other": pc[0], "diff": [d, lo, hi]}
         md.append(f"| {m} | {b} | {fmt(*pa)} (n = {len(a)}) | {fmt(*pc)} | {d * 100:+.1f} [{lo * 100:+.1f}, {hi * 100:+.1f}] |")
 
+    d = read(RULER_D).set_index("id")
+    for m, r in (("haiku", h), ("sonnet", s)):
+        agree = lab.loc[r.index, "restraint_gold"].astype(bool) & d.loc[r.index, "restraint_key"].fillna(False).astype(bool)
+        neither = ~lab.loc[r.index, "restraint_gold"].astype(bool) & ~d.loc[r.index, "restraint_key"].fillna(False).astype(bool)
+        out[f"restraint_both_rulers_{m}"] = [int(agree.sum()), float(r.correct[agree].mean()), float(r.correct[neither].mean())]
+        md.append(f"\n{m}, MedXpertQA items both rulers call restraint-keyed: {r.correct[agree].mean():.1%} correct "
+                  f"(n = {int(agree.sum())}), against {r.correct[neither].mean():.1%} on items neither does.")
+
     # 4. difficulty split: do the items a model fails cover different tasks from the ones it solves?
     md.append("\n## Task breadth of solved vs failed MedXpertQA items\n\n"
               "If MedXpertQA is the same slice at higher difficulty, the items a model fails should have the "
@@ -134,7 +142,6 @@ def main():
               f"{fmt(*breadth_ci(mq.task, rng), pct=False)} for all of MedQA.")
 
     # 5. Ruler D
-    d = read(RULER_D).set_index("id")
     md.append("\n## Ruler D: an LLM task ruler (Haiku 5.5, one label per item)\n")
     items, _ = data.load_all(0)
     meta = {it["id"]: it["meta"] for it in items if it["benchmark"] == "medxpertqa"}

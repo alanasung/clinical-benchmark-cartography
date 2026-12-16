@@ -36,6 +36,10 @@ Does task predict correctness once organ system is controlled for (logistic regr
 | haiku | medxpertqa | 58.1% [46.7, 68.7] (n = 74) | 40.0% [38.1, 42.0] | +18.1 [+6.5, +28.8] |
 | sonnet | medxpertqa | 67.6% [56.3, 77.1] (n = 74) | 55.4% [53.4, 57.4] | +12.1 [+0.7, +21.9] |
 
+haiku, MedXpertQA items both rulers call restraint-keyed: 54.2% correct (n = 59), against 39.9% on items neither does.
+
+sonnet, MedXpertQA items both rulers call restraint-keyed: 67.8% correct (n = 59), against 55.2% on items neither does.
+
 ## Task breadth of solved vs failed MedXpertQA items
 
 If MedXpertQA is the same slice at higher difficulty, the items a model fails should have the same task mix as the items it solves. Effective number of tasks (Ruler A), bootstrap 95% CI, and the Jensen-Shannon distance between the two task mixes with a permutation p-value (2,000 label shuffles).
