@@ -72,7 +72,7 @@ def main():
     for it, p in zip(items, preds):
         lab = bp.label(it, data.item_text(it))
         rows.append({"id": it["id"], "task": lab["task"], "system": lab["system"],
-                     "restraint_gold": lab["restraint_gold"], "correct": p == it["answer_idx"], "unparsed": p == -1})
+                     "restraint_gold": lab["restraint_gold"], "pred": p, "correct": p == it["answer_idx"], "unparsed": p == -1})
     out = f"{outdir}/{name}_{'MOCK' if a.mock else a.model}.jsonl"
     with open(out, "w") as f:
         for r in rows:
