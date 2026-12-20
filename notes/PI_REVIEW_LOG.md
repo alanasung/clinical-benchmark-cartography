@@ -9,3 +9,13 @@ Changed: the task-axis argument is now credited to that prior work, and the READ
 Still open: the gap items still key restraint in every item and need matched foils, which need Alana's review as clinical content. The 150-item hand validation of Ruler A is not done, so the H2 shares stay approximate. Two early commit subjects on main use wording that the framing rule avoids; fixing them would need a history rewrite, which only Alana can approve.
 
 Next step: do the hand validation sheet on the restraint detector first, since H2 and the gap items both lean on it.
+
+## 2026-12-20
+
+Checked: reran both analysis scripts from a fresh clone (tables reproduce byte for byte), tests pass, and re-read the post-hoc claim that restraint-keyed MedXpertQA items are easier, against MedHELM and the Bedi et al. review. The worry was that restraint-keyed items are mostly management questions with longer stems, so the 12-18 point gap could be item type.
+
+Changed: `analyze_models.py` now fits a logistic regression with Ruler D task, organ system and log stem length; the odds ratio stays near 2 (Haiku 2.09 [1.25, 3.49], Sonnet 1.72 [1.01, 2.92]). Ruler A task is deliberately not used, because it assigns clinical_judgment from the restraint flag. README and TECHNICAL say this, and that the Sonnet interval barely clears 1. `eval/run_model.py` now stores the chosen option, since the committed runs keep only right or wrong and so cannot test whether wrong answers lean toward restraint options.
+
+Still open: the 150-item hand validation of Ruler A's restraint flag (needs Alana as annotator); matched foils for the gap items (needs Alana's review as clinical content); a cue in the keyed option's wording is not ruled out; one sample per item and one model family.
+
+Next step: do the hand validation sheet; when credit allows a rerun, use the stored predictions to check whether errors lean toward restraint options.
