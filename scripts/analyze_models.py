@@ -117,6 +117,20 @@ def main():
         md.append(f"\n{m}, MedXpertQA items both rulers call restraint-keyed: {r.correct[agree].mean():.1%} correct "
                   f"(n = {int(agree.sum())}), against {r.correct[neither].mean():.1%} on items neither does.")
 
+    # Ruler A files restraint-keyed management items under clinical_judgment, so adjusting for its
+    # task would partly adjust for the restraint flag itself; Ruler D's task label is independent of it.
+    md.append("\nAdjusted for Ruler D task, organ system and log stem length (logistic regression), "
+              "odds ratio for a correct answer on restraint-keyed MedXpertQA items:\n")
+    for m, r in (("haiku", h), ("sonnet", s)):
+        df = pd.DataFrame({"correct": r.correct.astype(int), "rk": lab.loc[r.index, "restraint_gold"].astype(int),
+                           "task_d": d.loc[r.index, "task"], "system": r.system,
+                           "stem_len": lab.loc[r.index, "stem_len"]})
+        fit = smf.logit("correct ~ rk + C(task_d) + C(system) + np.log(stem_len)", df).fit(disp=0)
+        lo, hi = np.exp(fit.conf_int().loc["rk"])
+        orr, p = float(np.exp(fit.params["rk"])), float(fit.pvalues["rk"])
+        out[f"restraint_adjusted_or_{m}"] = [orr, float(lo), float(hi), p]
+        md.append(f"- {m}: OR {orr:.2f} [{lo:.2f}, {hi:.2f}], p = {p:.3f}")
+
     # 4. difficulty split: do the items a model fails cover different tasks from the ones it solves?
     md.append("\n## Task breadth of solved vs failed MedXpertQA items\n\n"
               "If MedXpertQA is the same slice at higher difficulty, the items a model fails should have the "
