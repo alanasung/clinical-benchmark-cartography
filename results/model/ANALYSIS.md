@@ -40,6 +40,11 @@ haiku, MedXpertQA items both rulers call restraint-keyed: 54.2% correct (n = 59)
 
 sonnet, MedXpertQA items both rulers call restraint-keyed: 67.8% correct (n = 59), against 55.2% on items neither does.
 
+Adjusted for Ruler D task, organ system and log stem length (logistic regression), odds ratio for a correct answer on restraint-keyed MedXpertQA items:
+
+- haiku: OR 2.09 [1.25, 3.49], p = 0.005
+- sonnet: OR 1.72 [1.01, 2.92], p = 0.046
+
 ## Task breadth of solved vs failed MedXpertQA items
 
 If MedXpertQA is the same slice at higher difficulty, the items a model fails should have the same task mix as the items it solves. Effective number of tasks (Ruler A), bootstrap 95% CI, and the Jensen-Shannon distance between the two task mixes with a permutation p-value (2,000 label shuffles).
