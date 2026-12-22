@@ -51,14 +51,15 @@ The five hypotheses were [pre-registered](PREREGISTRATION.md) in the first commi
 | Claude Haiku 5.5 | 92.0% [90.4, 93.4] | 40.6% [38.6, 42.5] |
 | Claude Sonnet 5.5 | - | 55.8% [53.8, 57.8] |
 
-Harder here means harder within much the same task mix. MedXpertQA is at most slightly broader by task than MedQA (inside the ±20% band under both rulers), and the 976 items both models fail have a task breadth of 5.64, against 5.46 for all of MedQA. Restraint is the keyed answer in at most about 4% of items, but restraint-keyed MedXpertQA items are *easier* for both models (Haiku +18 points [6.5, 28.8], Sonnet +12 [0.7, 21.9], post-hoc), and the gap holds after adjusting for task, organ system and stem length, though the Sonnet interval only just excludes no effect. So the restraint gap is about how rarely benchmarks ask, not evidence that models fail when they do. It also means a test of restraint needs foils where acting is correct, or a model that simply prefers doing less will look good.
+Harder here means harder within much the same task mix. MedXpertQA is at most slightly broader by task than MedQA (inside the ±20% band under both rulers), and the 976 items both models fail have a task breadth of 5.64, against 5.46 for all of MedQA. Restraint is the keyed answer in at most about 4% of items, but restraint-keyed MedXpertQA items are *easier* for both models (Haiku +18 points [6.5, 28.8], Sonnet +12 [0.7, 21.9], post-hoc), and the gap holds after adjusting for task, organ system and stem length, though the Sonnet interval only just excludes no effect. Part of the gap is in the options: on those items the key is usually one of about two restraint-like options out of ten, so a rule that just picks a restraint-like option scores 62% against 10% chance, and counting restraint-like options in the adjustment brings Haiku's odds ratio to 1.77 [1.00, 3.14] and Sonnet's to 1.69 [0.94, 3.05] (post-hoc, [pre-registered](notes/PREREG_RESTRAINT_CUES.md)). Restraint-like distractors do not make other items harder (odds ratio 1.31 [1.01, 1.70] for Haiku, 1.29 [0.99, 1.67] for Sonnet), so there is no sign that models lean toward doing less in general. So the restraint gap is about how rarely benchmarks ask, not evidence that models fail when they do. It also means a test of restraint needs foils where acting is correct, or a model that simply prefers doing less will look good.
 
-**Provenance:** `results/tables/` and `results/figures/` come from `scripts/run_analysis.py`; model outputs are per-item JSONL in `results/model/` and `results/llm_ruler/`, summarised in [`results/model/ANALYSIS.md`](results/model/ANALYSIS.md). Checksums for every committed result file are in `results/SHA256SUMS`. Model runs cost about $11 in total.
+**Provenance:** `results/tables/` and `results/figures/` come from `scripts/run_analysis.py`; model outputs are per-item JSONL in `results/model/` and `results/llm_ruler/`, summarised in [`results/model/ANALYSIS.md`](results/model/ANALYSIS.md) and [`results/model/RESTRAINT_CUES.md`](results/model/RESTRAINT_CUES.md). Checksums for every committed result file are in `results/SHA256SUMS`. Model runs cost about $11 in total.
 
 ```bash
 pip install -r requirements.txt
 python scripts/run_analysis.py     # about 30 s on a laptop, no API key
 python scripts/analyze_models.py   # re-derives the model tables from the committed JSONL
+python scripts/restraint_cues.py   # option-level restraint cue check, no API key
 ```
 
 ![Task footprint](results/figures/task_footprint.png)
@@ -93,7 +94,7 @@ Intervals are 1,000-resample bootstraps or Wilson intervals for proportions.
 | `PREREGISTRATION.md` | Hypotheses, thresholds and later rule fixes, kept separate |
 | `TECHNICAL.md` | Full results with caveats, the three follow-up observations, next steps, limitations |
 | `src/cartography/` | Data loading, rulers, coverage metrics (including both reference papers' definitions), shortcut solver, SAE ruler |
-| `scripts/` | Analysis, model analysis, figures, gap-item checks, SAE runner |
+| `scripts/` | Analysis, model analysis, restraint cue check, figures, gap-item checks, SAE runner |
 | `eval/` | Model accuracy and Ruler D (need an API key; `--mock` tests the pipeline) |
 | `items/` | 24 draft restraint and escalation items, unreviewed |
 | `annotation/` | 150-item hand-validation sheet and scorer |
