@@ -91,7 +91,8 @@ Three observations I think are worth following up, each still tentative:
    can't classify are dropped rather than counted as a task). This is the
    reason I'd add a task axis to any coverage map, including an SAE one.
 3. The restraint gap is the most clinically relevant gap. "Reassure and watch", "stop the
-   drug" and "send to the ED now" are the correct answer in at most about 3% of items.
+   drug" and "send to the ED now" are the correct answer in at most about 3% of items under
+   Ruler A, and about 4% under the LLM ruler (section 7).
 
 ![Coverage maps](./results/figures/system_x_task_maps.png)
 ![Restraint gap](./results/figures/restraint_gap.png)
@@ -127,7 +128,7 @@ Added after the pilot and not pre-registered. Haiku 5.5 answered every MedQA tes
 What changed with the full runs:
 
 1. Restraint-keyed items are easier, not harder. On MedXpertQA's 74 items whose key is restraint or escalation, Haiku scores 58% against 40% on the rest (+18 points, 95% CI +6.5 to +28.8) and Sonnet 68% against 55% (+12, CI +0.7 to +21.9). On the 59 items both task rulers call restraint-keyed the gap is about the same (Haiku 54% vs 40%, Sonnet 68% vs 55%). Most restraint-keyed items are management questions with long stems, so the gap could reflect item type rather than restraint. Adjusting for Ruler D's task label, organ system and log stem length leaves odds ratios near 2 (Haiku 2.09 [1.25, 3.49], Sonnet 1.72 [1.01, 2.92]). Ruler A's task label cannot be used for this, because it files restraint-keyed management items under clinical_judgment by construction. The Sonnet interval only just clears 1, and none of this was pre-registered. What it cannot rule out is a cue in the keyed option's wording, since the committed runs store only whether each answer was right; `eval/run_model.py` now also stores the chosen option, so a future run can check whether wrong answers lean toward restraint options. So the restraint gap is a gap in how often benchmarks ask, not evidence that models fail when they do ask. It also fits the warning about the draft gap items: if models lean toward "do less", restraint-keyed items flatter them, and only matched foils where acting is correct can tell knowing when to hold back from preferring to.
-2. On MedXpertQA, task predicts correctness beyond organ system (likelihood-ratio test, Haiku p = 0.012, Sonnet p = 0.005), but the effect is small. Adverse-effect and prognosis items are hardest (Haiku 18% and 26%, each on fewer than 70 items), diagnosis, investigation and management sit together around 42%. On MedQA, at 92%, task predicts nothing (p = 0.96), so the saturated benchmark cannot show a task-specific gap at all.
+2. On MedXpertQA, task predicts correctness beyond organ system (likelihood-ratio test, Haiku p = 0.012, Sonnet p = 0.005), but the effect is small. Adverse-effect, evidence-appraisal and prognosis items are hardest (Haiku 18%, 29% and 26%, each on fewer than 70 items), diagnosis, investigation and management sit together around 42%. On MedQA, at 92%, task predicts nothing (p = 0.96), so the saturated benchmark cannot show a task-specific gap at all.
 3. The items models fail are not a narrower slice. The task mix of failed and solved MedXpertQA items differs only slightly (Jensen-Shannon distance 0.007 for Haiku, 0.010 for Sonnet; detectable at this n, permutation p = 0.016 and 0.0005), and their task breadth is the same within its interval (Haiku 5.77 failed vs 5.54 solved). The 976 items both models fail have a task breadth of 5.64, against 5.46 for all of MedQA. This is the accuracy-based version of the difficulty control that the length match could not provide, and it agrees with H1: harder here means harder within much the same task mix.
 4. H1 and H2 do not depend on the regex ruler. Ruler D agrees with the MedXpertQA experts at kappa 0.65 [0.63, 0.68], against 0.53 for Ruler A, and with Ruler A at 0.58 over 10 task classes. Under Ruler D the H1 ratio is 1.09 [1.04, 1.16], still inside the pre-registered ±20% band, though its interval now excludes 1, so MedXpertQA may be slightly broader by task. Restraint-keyed shares rise under Ruler D (MedQA 3.0%, MedXpertQA 4.4%) but stay well under the 10% refutation threshold. The two rulers agree on 59 MedXpertQA restraint items and disagree on 65, so which items count as restraint is still the shakiest label in the study.
 
@@ -174,7 +175,7 @@ Open questions:
   H2 shares as approximate until the 150-item hand validation in `annotation/` is done.
 - MedMCQA is a train-split sample. The association solver's corpus comes from the same source,
   even after removing 4,029 near-duplicates.
-- The only model runs are accuracy runs on two Claude models, one sample per item. Nothing here measures what a model represents.
+- The only model runs are accuracy runs on two Claude models, one sample per item, and the Ruler D labeller. Nothing here measures what a model represents.
 
 ## 11. Run it
 
