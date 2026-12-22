@@ -19,3 +19,13 @@ Changed: `analyze_models.py` now fits a logistic regression with Ruler D task, o
 Still open: the 150-item hand validation of Ruler A's restraint flag (needs Alana as annotator); matched foils for the gap items (needs Alana's review as clinical content); a cue in the keyed option's wording is not ruled out; one sample per item and one model family.
 
 Next step: do the hand validation sheet; when credit allows a rerun, use the stored predictions to check whether errors lean toward restraint options.
+
+## 2026-12-22
+
+Checked: fresh venv, tests pass, `run_analysis.py`, `analyze_models.py` and `check_gap_items.py` rerun. Every table reproduces except Ruler B's NMF numbers, which drift in the last few digits on this BLAS build. Every number in README and TECHNICAL was checked against `results/`.
+
+Changed: the README no longer says MedXpertQA is not broader by task, since Ruler D's ratio interval excludes 1. TECHNICAL now gives the restraint share under both rulers, lists evidence appraisal among the hardest MedXpertQA tasks, and names next-step stages by content. Added a pre-registered option-level cue check (`notes/PREREG_RESTRAINT_CUES.md`, `scripts/restraint_cues.py`): on restraint-keyed MedXpertQA items a pick-a-restraint-option rule scores 62% against 10% chance, and counting restraint-like options pulls both adjusted odds ratios to intervals that touch or include 1. Restraint-like distractors do not lower accuracy on other items.
+
+Still open: the 150-item hand validation of Ruler A's restraint flag, now also used on options (needs Alana as annotator); matched foils for the gap items (needs Alana's review as clinical content); which options models actually choose.
+
+Next step: the hand validation sheet; when credit allows a rerun, use the stored predictions to see where wrong answers go.
