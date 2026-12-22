@@ -193,6 +193,9 @@ python scripts/analyze_models.py
 python scripts/restraint_cues.py     # no API key; reads the committed runs
 ```
 
+The NMF topic numbers (Ruler B) can differ from the committed files in the last few digits on a
+different BLAS build; every other result file reproduces byte for byte.
+
 `src/cartography/`: data loading, rulers, coverage metrics (including both papers' definitions),
 shortcut solver, SAE ruler · `scripts/`: analysis, figures, SAE runner · `items/`: draft gap items ·
 `eval/`: model accuracy (needs an API key; `--mock` only tests the pipeline) · `annotation/`:
