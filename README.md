@@ -51,7 +51,7 @@ The five hypotheses were [pre-registered](PREREGISTRATION.md) in the first commi
 | Claude Haiku 5.5 | 92.0% [90.4, 93.4] | 40.6% [38.6, 42.5] |
 | Claude Sonnet 5.5 | - | 55.8% [53.8, 57.8] |
 
-Harder here means harder within much the same task mix. MedXpertQA is not broader by task than MedQA, and the 976 items both models fail have a task breadth of 5.64, against 5.46 for all of MedQA. Restraint is the keyed answer in at most about 4% of items, but restraint-keyed MedXpertQA items are *easier* for both models (Haiku +18 points [6.5, 28.8], Sonnet +12 [0.7, 21.9], post-hoc), and the gap holds after adjusting for task, organ system and stem length, though the Sonnet interval only just excludes no effect. So the restraint gap is about how rarely benchmarks ask, not evidence that models fail when they do. It also means a test of restraint needs foils where acting is correct, or a model that simply prefers doing less will look good.
+Harder here means harder within much the same task mix. MedXpertQA is at most slightly broader by task than MedQA (inside the ±20% band under both rulers), and the 976 items both models fail have a task breadth of 5.64, against 5.46 for all of MedQA. Restraint is the keyed answer in at most about 4% of items, but restraint-keyed MedXpertQA items are *easier* for both models (Haiku +18 points [6.5, 28.8], Sonnet +12 [0.7, 21.9], post-hoc), and the gap holds after adjusting for task, organ system and stem length, though the Sonnet interval only just excludes no effect. So the restraint gap is about how rarely benchmarks ask, not evidence that models fail when they do. It also means a test of restraint needs foils where acting is correct, or a model that simply prefers doing less will look good.
 
 **Provenance:** `results/tables/` and `results/figures/` come from `scripts/run_analysis.py`; model outputs are per-item JSONL in `results/model/` and `results/llm_ruler/`, summarised in [`results/model/ANALYSIS.md`](results/model/ANALYSIS.md). Checksums for every committed result file are in `results/SHA256SUMS`. Model runs cost about $11 in total.
 
@@ -91,7 +91,7 @@ Intervals are 1,000-resample bootstraps or Wilson intervals for proportions.
 | Path | Contents |
 |---|---|
 | `PREREGISTRATION.md` | Hypotheses, thresholds and later rule fixes, kept separate |
-| `TECHNICAL.md` | Full results with caveats, the three follow-up observations, the 10-week plan, limitations |
+| `TECHNICAL.md` | Full results with caveats, the three follow-up observations, next steps, limitations |
 | `src/cartography/` | Data loading, rulers, coverage metrics (including both reference papers' definitions), shortcut solver, SAE ruler |
 | `scripts/` | Analysis, model analysis, figures, gap-item checks, SAE runner |
 | `eval/` | Model accuracy and Ruler D (need an API key; `--mock` tests the pipeline) |
