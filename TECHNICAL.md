@@ -91,7 +91,8 @@ Three observations I think are worth following up, each still tentative:
    can't classify are dropped rather than counted as a task). This is the
    reason I'd add a task axis to any coverage map, including an SAE one.
 3. The restraint gap is the most clinically relevant gap. "Reassure and watch", "stop the
-   drug" and "send to the ED now" are the correct answer in at most about 3% of items.
+   drug" and "send to the ED now" are the correct answer in at most about 3% of items under
+   Ruler A, and about 4% under the LLM ruler (section 7).
 
 ![Coverage maps](./results/figures/system_x_task_maps.png)
 ![Restraint gap](./results/figures/restraint_gap.png)
@@ -126,10 +127,11 @@ Added after the pilot and not pre-registered. Haiku 5.5 answered every MedQA tes
 
 What changed with the full runs:
 
-1. Restraint-keyed items are easier, not harder. On MedXpertQA's 74 items whose key is restraint or escalation, Haiku scores 58% against 40% on the rest (+18 points, 95% CI +6.5 to +28.8) and Sonnet 68% against 55% (+12, CI +0.7 to +21.9). On the 59 items both task rulers call restraint-keyed the gap is about the same (Haiku 54% vs 40%, Sonnet 68% vs 55%). Most restraint-keyed items are management questions with long stems, so the gap could reflect item type rather than restraint. Adjusting for Ruler D's task label, organ system and log stem length leaves odds ratios near 2 (Haiku 2.09 [1.25, 3.49], Sonnet 1.72 [1.01, 2.92]). Ruler A's task label cannot be used for this, because it files restraint-keyed management items under clinical_judgment by construction. The Sonnet interval only just clears 1, and none of this was pre-registered. What it cannot rule out is a cue in the keyed option's wording, since the committed runs store only whether each answer was right; `eval/run_model.py` now also stores the chosen option, so a future run can check whether wrong answers lean toward restraint options. So the restraint gap is a gap in how often benchmarks ask, not evidence that models fail when they do ask. It also fits the warning about the draft gap items: if models lean toward "do less", restraint-keyed items flatter them, and only matched foils where acting is correct can tell knowing when to hold back from preferring to.
-2. On MedXpertQA, task predicts correctness beyond organ system (likelihood-ratio test, Haiku p = 0.012, Sonnet p = 0.005), but the effect is small. Adverse-effect and prognosis items are hardest (Haiku 18% and 26%, each on fewer than 70 items), diagnosis, investigation and management sit together around 42%. On MedQA, at 92%, task predicts nothing (p = 0.96), so the saturated benchmark cannot show a task-specific gap at all.
+1. Restraint-keyed items are easier, not harder. On MedXpertQA's 74 items whose key is restraint or escalation, Haiku scores 58% against 40% on the rest (+18 points, 95% CI +6.5 to +28.8) and Sonnet 68% against 55% (+12, CI +0.7 to +21.9). On the 59 items both task rulers call restraint-keyed the gap is about the same (Haiku 54% vs 40%, Sonnet 68% vs 55%). Most restraint-keyed items are management questions with long stems, so the gap could reflect item type rather than restraint. Adjusting for Ruler D's task label, organ system and log stem length leaves odds ratios near 2 (Haiku 2.09 [1.25, 3.49], Sonnet 1.72 [1.01, 2.92]). Ruler A's task label cannot be used for this, because it files restraint-keyed management items under clinical_judgment by construction. The Sonnet interval only just clears 1, and none of this was pre-registered. Part of it is a cue in the options (item 5). What the committed runs cannot show is which option each wrong answer chose, since they store only whether each answer was right; `eval/run_model.py` now also stores the chosen option, so a future run can check whether wrong answers lean toward restraint options. So the restraint gap is a gap in how often benchmarks ask, not evidence that models fail when they do ask. It also fits the warning about the draft gap items: if models lean toward "do less", restraint-keyed items flatter them, and only matched foils where acting is correct can tell knowing when to hold back from preferring to.
+2. On MedXpertQA, task predicts correctness beyond organ system (likelihood-ratio test, Haiku p = 0.012, Sonnet p = 0.005), but the effect is small. Adverse-effect, evidence-appraisal and prognosis items are hardest (Haiku 18%, 29% and 26%, each on fewer than 70 items), diagnosis, investigation and management sit together around 42%. On MedQA, at 92%, task predicts nothing (p = 0.96), so the saturated benchmark cannot show a task-specific gap at all.
 3. The items models fail are not a narrower slice. The task mix of failed and solved MedXpertQA items differs only slightly (Jensen-Shannon distance 0.007 for Haiku, 0.010 for Sonnet; detectable at this n, permutation p = 0.016 and 0.0005), and their task breadth is the same within its interval (Haiku 5.77 failed vs 5.54 solved). The 976 items both models fail have a task breadth of 5.64, against 5.46 for all of MedQA. This is the accuracy-based version of the difficulty control that the length match could not provide, and it agrees with H1: harder here means harder within much the same task mix.
 4. H1 and H2 do not depend on the regex ruler. Ruler D agrees with the MedXpertQA experts at kappa 0.65 [0.63, 0.68], against 0.53 for Ruler A, and with Ruler A at 0.58 over 10 task classes. Under Ruler D the H1 ratio is 1.09 [1.04, 1.16], still inside the pre-registered ±20% band, though its interval now excludes 1, so MedXpertQA may be slightly broader by task. Restraint-keyed shares rise under Ruler D (MedQA 3.0%, MedXpertQA 4.4%) but stay well under the 10% refutation threshold. The two rulers agree on 59 MedXpertQA restraint items and disagree on 65, so which items count as restraint is still the shakiest label in the study.
+5. The key on restraint-keyed items stands out among the options (pre-registered in [`notes/PREREG_RESTRAINT_CUES.md`](./notes/PREREG_RESTRAINT_CUES.md), still post-hoc relative to the main study; `python scripts/restraint_cues.py` writes [`results/model/RESTRAINT_CUES.md`](./results/model/RESTRAINT_CUES.md)). Applying Ruler A's restraint rule to every option, the 74 restraint-keyed MedXpertQA items have a median of 2 restraint-like options out of 10, and a rule that picks one of them at random scores 62% against 10% chance (MedQA: 89% on 20 items against 20%). On all other MedXpertQA items the same rule scores 9%, so it is no shortcut in general, only on the items where restraint is keyed. Adding the count of restraint-like options to the adjusted regression moves the restraint odds ratio from 2.09 to 1.77 [1.00, 3.14] for Haiku and from 1.72 to 1.69 [0.94, 3.05] for Sonnet, so neither interval clearly excludes 1 any more. By the pre-registered rule (at least 50%) this cue is enough to explain much of the gap. The other direction does not show a lean toward doing less: on items whose key is not restraint-like, having a restraint-like distractor goes with slightly *higher* accuracy after the same adjustment (Haiku OR 1.31 [1.01, 1.70], Sonnet 1.29 [0.99, 1.67]), which for Haiku is evidence against such a lean and for Sonnet is inconclusive. The restraint rule on options has not been hand-validated, and the check says nothing about which options models actually chose.
 
 Limits: two models from one family, one sample per item, and an LLM labeller that is not a clinician; the expert labels only cover three coarse tasks, so the 10-class Ruler D labels are checked only at that coarse level.
 
@@ -146,17 +148,17 @@ A bigger problem remains: every key is a restraint or escalation answer, so a mo
 prefers "do less" would score perfectly without knowing when restraint is right. The full set
 needs matched foils, items with the same kind of stem where acting is correct and restraint is a
 distractor. The items are unreviewed and are not a result. They show the item format I'd
-validate in Thread C.
+validate in the gap-guided items step below.
 
-## 9. Next steps (about 10 weeks part-time)
+## 9. Next steps
 
 The scope is deliberately cuttable.
 
 | Weeks | Goal | Concrete output | Decision point |
 |---|---|---|---|
-| 1-2 | Reproduce a Competency-Gaps coverage map for MedQA with Gemma 2 2B and Gemma Scope layer 20 (`scripts/run_sae_ruler.py`). Repeat the paper's robustness check (drop 20% of items, 100 runs). | Coverage map and missing / under / over feature lists | Does my pipeline match the reference implementation? If not, use the lab's code. |
-| 3-5 | Thread A: longitudinal map over MedMCQA, MedQA and MedXpertQA. Replace the length control with a *difficulty-matched* control: fit an IRT model on several open models' responses, then compare coverage inside difficulty strata. Then repeat with a second SAE (Llama Scope on Llama 3.1 8B). | Coverage maps over generations, with agreement between Ruler A and the SAE ruler | Do the SAE ruler and the blueprint agree on the task-axis gap? If not, which one is wrong, checked by hand on disagreement items? |
-| 6-8 | Thread C: gap-guided items. Clinician review of about 100 restraint, escalation and uncertainty items (the 24 drafts are a seed), each paired with a foil where acting is correct. Check they activate the predicted SAE region, then test whether models near ceiling on MedQA drop on them. | Released, validated item set | If models don't drop, the gap is in coverage, not competency. That is still a finding. |
+| 1-2 | Reproduce a Competency-Gaps coverage map for MedQA with Gemma 2 2B and Gemma Scope layer 20 (`scripts/run_sae_ruler.py`). Repeat the paper's robustness check (drop 20% of items, 100 runs). | Coverage map and missing / under / over feature lists | Does my pipeline match the reference implementation? If not, use the paper's reference implementation. |
+| 3-5 | Longitudinal map over MedMCQA, MedQA and MedXpertQA. Replace the length control with a *difficulty-matched* control: fit an IRT model on several open models' responses, then compare coverage inside difficulty strata. Then repeat with a second SAE (Llama Scope on Llama 3.1 8B). | Coverage maps over generations, with agreement between Ruler A and the SAE ruler | Do the SAE ruler and the blueprint agree on the task-axis gap? If not, which one is wrong, checked by hand on disagreement items? |
+| 6-8 | Gap-guided items. Clinician review of about 100 restraint, escalation and uncertainty items (the 24 drafts are a seed), each paired with a foil where acting is correct. Check they activate the predicted SAE region, then test whether models near ceiling on MedQA drop on them. | Released, validated item set | If models don't drop, the gap is in coverage, not competency. That is still a finding. |
 | 9-10 | Write-up | Results section and an open tool (benchmark + model in, coverage map out) | — |
 
 Open questions:
@@ -164,8 +166,8 @@ Open questions:
   guideline corpus, real case vignettes, or the union of benchmarks. The Conceptual Blindspots
   score needs paired samples, and benchmarks have none.
 - How should "difficulty" be defined for the difficulty-matched control?
-- Should Thread B's shared-blind-spot test use the residual-after-marginals statistic from H3
-  above?
+- Should a shared-blind-spot test across benchmarks use the residual-after-marginals statistic
+  from H3 above?
 
 ## 10. Limitations
 
@@ -174,7 +176,7 @@ Open questions:
   H2 shares as approximate until the 150-item hand validation in `annotation/` is done.
 - MedMCQA is a train-split sample. The association solver's corpus comes from the same source,
   even after removing 4,029 near-duplicates.
-- The only model runs are accuracy runs on two Claude models, one sample per item. Nothing here measures what a model represents.
+- The only model runs are accuracy runs on two Claude models, one sample per item, and the Ruler D labeller. Nothing here measures what a model represents.
 
 ## 11. Run it
 
@@ -188,7 +190,11 @@ pytest -q
 python eval/run_model.py --benchmark medxpertqa --n 0 --model claude-sonnet-5-5
 python eval/llm_ruler.py
 python scripts/analyze_models.py
+python scripts/restraint_cues.py     # no API key; reads the committed runs
 ```
+
+The NMF topic numbers (Ruler B) can differ from the committed files in the last few digits on a
+different BLAS build; every other result file reproduces byte for byte.
 
 `src/cartography/`: data loading, rulers, coverage metrics (including both papers' definitions),
 shortcut solver, SAE ruler · `scripts/`: analysis, figures, SAE runner · `items/`: draft gap items ·
