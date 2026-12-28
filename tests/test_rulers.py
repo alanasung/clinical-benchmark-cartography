@@ -65,3 +65,22 @@ def test_blindspot_delta_direction():
     bench[:, 1] -= 1     # suppressed
     d = cv.blindspot_delta(bench, ref)
     assert d[0] > 0.9 and d[1] < 0.1 and 0.3 < d[2] < 0.7
+
+
+def test_restraint_lean_counts_only_wrong_picks():
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+    from option_choice import lean
+    rl = {"a": np.array([False, True, False, False])}
+    row = lambda pred: {"id": "a", "pred": pred, "key": 0}
+    obs, exp = lean([row(0), row(1), row(2)], rl)
+    assert obs.tolist() == [1.0, 0.0] and np.allclose(exp, 1 / 3)
+    _, weighted = lean([row(1)], rl, np.array([9.0, 2.0, 1.0, 1.0]))
+    assert np.allclose(weighted, 0.5)
+
+
+def test_batches_cover_every_sequence_once():
+    from cartography.stream import batches_by_length
+    lengths = [5, 90, 7, 40, 41]
+    b = batches_by_length(lengths, 100)
+    assert sorted(i for x in b for i in x) == list(range(5))
+    assert all(max(lengths[i] for i in x) * len(x) <= 100 for x in b)

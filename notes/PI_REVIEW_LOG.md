@@ -29,3 +29,13 @@ Changed: the README no longer says MedXpertQA is not broader by task, since Rule
 Still open: the 150-item hand validation of Ruler A's restraint flag, now also used on options (needs Alana as annotator); matched foils for the gap items (needs Alana's review as clinical content); which options models actually choose.
 
 Next step: the hand validation sheet; when credit allows a rerun, use the stored predictions to see where wrong answers go.
+
+## 2026-12-27
+
+Checked: `run_analysis.py` rerun from a fresh clone with no changes to the committed files, and the restraint-cue claim read against choices-only baselines (Balepur et al. 2024, arXiv 2402.12483, abstract only because arxiv.org is blocked here). The README said part of the restraint gap is in the options, but a cue in the text only matters if a model uses it, and the committed runs do not store choices.
+
+Changed: a pre-registered run of Qwen3-4B that stores every choice, with and without the stem. With the stem hidden it is no better on restraint-keyed items than on others (-1.1 points [-7.8, +8.9]), and its wrong answers show no clear lean toward restraint-like options (ratio 1.22 [0.95, 1.51]). README and TECHNICAL now say the cue could explain part of the gap rather than that it does. Two tests added.
+
+Still open: the model is weak (17.5% with the stem), so the question stays open for the Claude models; one prompt wording and one option order; the 150-item hand validation of Ruler A's restraint flag, which this check also relies on (needs Alana as annotator); matched foils for the gap items (needs Alana's review as clinical content).
+
+Next step: the hand validation sheet. If a stronger open model is available, rerun the same script on it with two option orders.
